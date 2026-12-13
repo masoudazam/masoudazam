@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-OpCrxkhdGW/Wjk4n5Vi02C1fT3JfvvHFqvorIndBbPA='; script-src 'sha256-TOBNafAq+ok+Ol1wDjhfRzrZoV+wzw2aIRnkd4YGXok='; font-src data:; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-OpCrxkhdGW/Wjk4n5Vi02C1fT3JfvvHFqvorIndBbPA='; script-src 'self' https://www.googletagmanager.com 'sha256-TOBNafAq+ok+Ol1wDjhfRzrZoV+wzw2aIRnkd4YGXok='; font-src data:; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
   <title>Masoud Azam | Software development portfolio</title>
@@ -205,7 +205,7 @@ li{background:#2b2b35;color:#dedee8}
     </form>
   </section>
 </main>
-<footer class="container d-flex flex-wrap justify-content-between gap-2">© 2026 Masoud Azam <a href="#home">Back to top <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-90 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></footer>
+<footer class="container d-flex flex-wrap justify-content-between gap-2">© 2026 Masoud Azam <button hidden id="privacyOptions" class="btn btn-outline-secondary">Analytics preferences</button> <a href="#home">Back to top <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-90 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></footer>
 <script>'use strict';
 
 // Keep the address fixed. Only the two encoded values come from the visitor.
@@ -375,5 +375,14 @@ function setupMotion() {
 }
 setupMotion();
 </script>
+<dialog id="privacy" class="rounded-4 border-0 p-4 col-11 col-md-6 col-xl-4" aria-labelledby="privacyTitle">
+<h2 id="privacyTitle" class="h4">Allow visitor analytics?</h2>
+<p>With your permission, Google Analytics uses cookies and sends visit and device information to Google to measure portfolio traffic. You can change your choice in the footer.</p>
+<form method="dialog" class="d-flex gap-2">
+<button class="btn btn-outline-secondary" value="deny">Decline</button>
+<button class="btn btn-outline-secondary" value="allow">Allow analytics</button>
+</form></dialog>
+<script src="./ga-config.js"></script>
+<script src="./measurement.js"></script>
 </body>
 </html>
