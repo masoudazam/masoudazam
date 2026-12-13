@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-DsKZk9q7PFayws1oitO8TgXp3pOKf8o2ZCZI+azLeao='; script-src 'self' https://www.googletagmanager.com 'sha256-ODi5c81nssyv+QxcpT6I5Loit2nbdNUf4g2bvyMJlAw='; font-src data:; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-8oFDLhM8kXvzUSTRigh1VD+UcWOpmWNGs6P9Q5D/g3c='; script-src 'self' https://www.googletagmanager.com 'sha256-yX/Az/gcxVTLfofhps8q01LiX+Y4Xbm0rYsRoUxSf1s='; font-src data:; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
   <title>Masoud Azam | Software development portfolio</title>
@@ -165,6 +165,77 @@ li{background:#2b2b35;color:#dedee8}
 @media(max-width:400px){.navbar{gap:6px}.brand{font-size:25px}#menu{padding:9px 11px;font-size:14px}.languages button{min-width:38px;padding:0 5px}}
 @media(min-width:992px){[dir=rtl] .stage canvas{margin-left:0;margin-right:-6%}}
 #home .stage{overflow:clip}
+/* Glass surfaces use an opaque fallback and never blur foreground text. */
+:root{--line:#ffffff21;--pane:#1d1c29;--rim:1px solid #ffffff26;--frost:blur(22px) saturate(135%);--shine:inset 0 1px 0 #ffffff15,0 16px 40px #05030f38;--axis:78%}
+[dir=rtl]{--axis:22%}
+html body,html[dir=rtl] body{
+ background:
+ radial-gradient(ellipse 38% 350px at var(--axis) 335px,#9a483a70,transparent),
+ radial-gradient(ellipse 44% 420px at var(--axis) 530px,#664cb46b,transparent),
+ radial-gradient(ellipse 52% 580px at 4% 0,#362c5559,transparent),
+ radial-gradient(ellipse 44% 530px at 12% 43%,#28777640,transparent),
+ radial-gradient(ellipse 52% 560px at 88% 68%,#79425642,transparent),
+ radial-gradient(ellipse 54% 470px at 65% 94%,#54489460,transparent),#0d0d15;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--pane:linear-gradient(130deg,#ffffff0e,transparent 65%),#19192491}
+}
+header,header.raised{top:0;padding:16px 0 0;background:none;backdrop-filter:none;border:0;box-shadow:none}
+.navbar,.card,#contactForm,#skills article,#privacy{
+ background:var(--pane);border:var(--rim);box-shadow:var(--shine);border-radius:24px;
+ -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
+}
+.navbar{min-height:72px;padding:10px 16px 10px 24px;border-radius:24px}
+.raised .navbar{background-color:#14131edb}
+#links{color:#dfdce7;gap:clamp(14px,2vw,32px)}
+#motion,.languages,.btn-outline-dark,li{background:#ffffff09;border:1px solid #ffffff29}
+.btn-primary,.btn-dark{background:linear-gradient(120deg,#ffc197,#ff966e);box-shadow:inset 0 1px 1px #fff7,0 6px 28px #fb764422}
+.available{border-radius:40px;padding:7px 14px;border:1px solid #9ef5d731;background:#8bface0a;color:#b5f7dc;font-size:13px}
+.available:before{width:7px;height:7px;box-shadow:0 0 10px #79efc08c}
+h1 .role{background:linear-gradient(105deg,#ffbf91,#ff9976 45%,#dbacf8 88%);background-clip:text;color:transparent;width:fit-content;padding-bottom:.09em}
+#home{padding-block:clamp(36px,4.4vw,72px)}
+#home .stage{isolation:isolate;position:relative}
+.stage:before,.stage:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.stage:before{background:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 24%,transparent 73%)}
+.stage:after{inset:12% 4%;border-radius:50%;border:1px solid #ffd9e436;transform:rotate(-32deg) scaleY(.6);box-shadow:0 0 30px #ff9e8712}
+.stage canvas{filter:drop-shadow(0 14px 15px #10062052)}
+p{color:#cfccd8}
+#projects .card{overflow:hidden}
+#projects .col-lg-4{--tone:132,243,212}
+#projects .col-lg-4:nth-child(2){--tone:197,168,255}
+#projects .col-lg-4:nth-child(3){--tone:255,169,125}
+#projects .col-lg-4:nth-child(n) .cover{
+ background:radial-gradient(circle at 55% 110%,rgba(var(--tone),.34),transparent 63%),linear-gradient(140deg,rgba(var(--tone),.13),transparent),radial-gradient(#ffffff24 1px,transparent 1px) 0 0/16px 16px!important;
+ color:rgb(var(--tone))!important;border-bottom:1px solid #ffffff17
+}
+.cover svg{width:91px;fill:#18172499;filter:drop-shadow(0 4px 12px rgba(var(--tone),.32));stroke-width:3}
+.card-body small{color:rgb(var(--tone))}
+#skills article{height:100%;padding:20px}
+#skills h3{margin:0 0 18px}
+#skills ul{margin-bottom:0}
+#contactForm{padding:clamp(16px,3vw,36px)}
+.form-control,.form-control:focus{background:#0809127a;border-color:#ffffff56}
+#privacy{position:fixed;inset:auto 20px 20px auto;margin:0;z-index:20;width:min(430px,calc(100% - 40px));max-height:75dvh;overflow:auto;color:white;background:linear-gradient(130deg,#ffffff0e,transparent),#191824f5;border:var(--rim)!important}
+#privacy h2{font-size:1.25rem;margin:14px 0 8px}
+#privacy p{font-size:.91rem;line-height:1.6}
+#privacy .btn{font-size:.9rem;padding:10px 16px}
+#privacy .dismiss{position:absolute;inset-inline-end:20px;top:20px;color:inherit;font:24px/1 system-ui;border:var(--rim);background:#ffffff0a;border-radius:50%;width:38px;height:38px}
+@media(max-width:991px){
+ html body,html[dir=rtl] body{--axis:50%;background-position:0 240px,0 220px,0 0,0 0,0 0,0 0;background-repeat:no-repeat}
+ .navbar{padding:9px 14px;gap:10px}
+ #links{gap:12px}
+}
+@media(max-width:760px){
+ header{padding:8px 9px 0}
+ .navbar{min-height:62px;border-radius:19px;padding:8px 12px}
+ #links{gap:5px}
+ #privacy{inset:auto 10px 10px;width:auto;padding:16px!important}
+ #privacy .dismiss{top:16px}
+ #contactForm{width:calc(100% - 24px);margin-inline:auto}
+}
+@media(max-width:380px){.navbar{gap:5px;padding-inline:7px}#motion{width:38px;height:38px}#menu{padding:8px}#links{font-size:.74rem}}
+@media(prefers-reduced-transparency:reduce){:root{--pane:#1c1b27;--frost:none}#privacy{background:#191824}}
+@media(forced-colors:active){h1 .role{color:CanvasText}}
 </style>
 </head>
 <body>
@@ -236,6 +307,7 @@ li{background:#2b2b35;color:#dedee8}
 
 <dialog id="privacy" class="rounded-4 border-0 p-4 col-11 col-md-6 col-xl-4" aria-labelledby="privacyTitle">
 <div class="languages" role="group" dir="ltr" aria-label="Language / زبان"><button type="button" data-language="en" lang="en" aria-label="English" title="English">ENG</button><span aria-hidden="true">/</span><button type="button" data-language="fa-AF" lang="fa-AF" aria-label="فارسی" title="فارسی">PRS</button></div>
+<button class="dismiss" type="button" aria-label="Close">×</button>
 <h2 id="privacyTitle" class="h4">Allow visitor analytics?</h2>
 <p>With your permission, Google Analytics uses cookies and sends visit and device information to Google to measure portfolio traffic. You can change your choice in the footer.</p>
 <form method="dialog" class="d-flex gap-2">
@@ -298,6 +370,7 @@ function setupLanguages(){
   const controls=document.querySelectorAll('[data-language]');
   function apply(lang){
     const fa=lang==='fa-AF';
+    document.querySelector('.dismiss').setAttribute('aria-label',fa?'بستن':'Close');
     root.lang=lang;root.dir=fa?'rtl':'ltr';
     document.title=fa?'مسعود اعظم | نمونه‌کارهای توسعهٔ نرم‌افزار':title;
     meta.content=fa?'مسعود اعظم، دانشجوی کمپیوتر ساینس در دانشگاه آریا. نمونه‌کارهای من در برنامه‌نویسی، پایگاه داده و توسعهٔ وب.':description;
@@ -439,10 +512,10 @@ function setupMotion() {
       const light = (r.z+90)/180;
       ctx.beginPath();
       ctx.ellipse(280+r.x,250+r.y,r.minor,r.size,r.angle,0,2*PI);
-      ctx.fillStyle = '#160f19';
+      ctx.fillStyle = '#191327';
       ctx.fill();
       ctx.lineWidth = 1.8;
-      ctx.strokeStyle = 'hsl('+(6+light*19)+' 100% '+(46+light*31)+'%)';
+      ctx.strokeStyle = 'hsl('+(280+104*light)+' 98% '+(63+light*17)+'%)';
       ctx.stroke();
     }
   }
@@ -500,6 +573,6 @@ function setupMotion() {
 setupMotion();
 </script>
 <script src="./ga-config.js?v=2"></script>
-<script src="./measurement.js"></script>
+<script src="./measurement.js?v=glass"></script>
 </body>
 </html>

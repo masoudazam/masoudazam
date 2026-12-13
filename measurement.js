@@ -5,7 +5,9 @@
   const panel = document.querySelector('#privacy');
   const options = document.querySelector('#privacyOptions');
   options.hidden = false;
-  options.onclick = () => panel.showModal();
+  panel.querySelector('.dismiss').onclick = () => panel.close('');
+  panel.addEventListener('keydown', event => { if(event.key==='Escape') panel.close(''); });
+  options.onclick = () => panel.show();
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
   function start() {
@@ -32,5 +34,5 @@
     else window['ga-disable-'+id]=false;
   };
   if(choice==='allow') start();
-  else if(choice!=='deny') panel.showModal();
+  else if(choice!=='deny') panel.show();
 })();
