@@ -1,6 +1,6 @@
 // Public identifiers only. Never add a secret, key or access token here.
 window.portfolioGA = Object.freeze({
-  measurementId: '',
+  measurementId: 'G-SZ1P8ZRNJZ',
   propertyId: '',
   clientId: ''
 });
