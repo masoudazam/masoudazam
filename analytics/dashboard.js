@@ -27,6 +27,14 @@ function initGoogle(){
   if(!/^\d+$/.test(config?.propertyId)||!/^\d+-[\w-]+\.apps\.googleusercontent\.com$/.test(config?.clientId)){
     $('connect').hidden=true;
     $('status').textContent='Awaiting GA4 setup. The site owner needs to configure the GA4 property and Google OAuth client before reports are available.';
+    if (/^\d+$/.test(config?.propertyId)) {
+      $('status').textContent='Google sign-in for this dashboard is awaiting OAuth setup. ';
+      const link=document.createElement('a');
+      link.href='https://analytics.google.com/analytics/web/#/p'+config.propertyId+'/reports/intelligenthome';
+      link.textContent='Open reports in Google Analytics';
+      link.style.color='inherit';
+      $('status').append(link);
+    }
     return;
   }
   $('connect').onclick=()=>{
