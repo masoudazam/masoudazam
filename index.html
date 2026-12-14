@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-vv9P9Sx+7OEU0WZwEgwl0owYMRNSuMWJWbnAQQ4o2jQ='; script-src 'self' https://www.googletagmanager.com 'sha256-Zswgn54MzOdwqTAxehwMsg4Vo5YW2KCXqzX9gls6qso='; font-src data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-vsaSrcjXq/1BfB7S8MGgF4yQmlWiyBl6SzyQA7Cd4SQ='; script-src 'self' https://www.googletagmanager.com 'sha256-boQqiQeb2TmRclNlt1zGca8vPdUs1VUnhqXxro3Qq4U='; font-src data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
   <title>Masoud Azam | Software development portfolio</title>
@@ -326,6 +326,15 @@ main h2{font-size:clamp(42px,5vw,86px)}
   [dir=rtl].motion header:after{transform-origin:right}
  }
 }
+.demo-cover{overflow:hidden;padding:15px 20px 0}
+.demo-cover img{width:100%;border-radius:9px 9px 0 0;box-shadow:0 8px 24px #0005;max-width:380px}
+.demo-cover svg{display:none}
+#projects h3 a,.gallery-link{font-family:Manrope,Vazirmatn,"Segoe UI Symbol","DejaVu Sans",sans-serif}
+#projects h3 a{color:inherit;text-decoration:none}
+#projects h3 a:hover{text-decoration:underline}
+.reverse:has(.gallery-link){cursor:pointer}
+.gallery-link{font-weight:800;padding:12px;border-radius:14px;text-align:center;color:#102c27;background:#99ead6;text-decoration:none}
+.gallery-link:hover{background:white;color:#102c27}
 </style>
 </head>
 <body>
@@ -354,7 +363,7 @@ main h2{font-size:clamp(42px,5vw,86px)}
   </section>
   <section id="projects">
     <small>01 / Work</small><h2>Selected projects</h2>
-    <div class="row g-4"><div class="col-lg-4"><article class="card h-100"><div class="cover" aria-hidden="true"><svg viewBox="0 0 100 80"><path d="M39 8h22v21h21v22H61v21H39V51H18V29h21Z"/></svg></div><div class="card-body"><small>In development</small><h3>Pharmacy PRO</h3><p>A pharmacy management system for medicines, stock and sales.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">ASP.NET Core</li><li dir="auto">SQL Server</li></ul><details><summary>Project details<span class="visually-hidden"> for Pharmacy PRO</span></summary><p>Staff can track medicine batches and expiry dates, record purchases and sales, and process returns. Managers can review expenses and profit reports.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
+    <div class="row g-4"><div class="col-lg-4"><article class="card h-100"><div class="cover demo-cover" aria-hidden="true"><img src="pharmacy/overview.webp" loading="lazy" alt=""><svg viewBox="0 0 100 80"><path d="M39 8h22v21h21v22H61v21H39V51H18V29h21Z"/></svg></div><div class="card-body"><small>In development</small><h3><a href="pharmacy/">Pharmacy PRO ↗</a></h3><p>A pharmacy management system for medicines, stock and sales.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">ASP.NET Core</li><li dir="auto">SQL Server</li></ul><details><summary>Project details<span class="visually-hidden"> for Pharmacy PRO</span></summary><p>Staff can track medicine batches and expiry dates, record purchases and sales, and process returns. Managers can review expenses and profit reports.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
 <div class="col-lg-4"><article class="card h-100"><div class="cover" aria-hidden="true"><svg viewBox="0 0 100 80"><path d="M50 5 84 22v36L50 75 16 58V22Z M16 22l34 18 34-18M50 40v35M33 14l34 17v13"/></svg></div><div class="card-body"><small>Prototype</small><h3>Inventory Management</h3><p>A desktop app for tracking stock levels and inventory value.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">Windows Forms</li><li dir="auto">SQL Server</li></ul><details><summary>Project details<span class="visually-hidden"> for Inventory Management</span></summary><p>Products belong to categories. The app multiplies unit price by quantity to calculate each product’s value and adds the results to the dashboard.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
 <div class="col-lg-4"><article class="card h-100"><div class="cover" aria-hidden="true"><svg viewBox="0 0 100 80"><rect x="9" y="9" width="82" height="62" rx="8"/><path d="M9 25h82M22 17h1m8 0h1M28 36l11 10-11 10m21 0h18"/></svg></div><div class="card-body"><small>Practical lab</small><h3>SSH Configuration Lab</h3><p>A Linux lab that simplifies remote connections with SSH aliases.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">Linux</li><li dir="auto">Ubuntu Server</li><li dir="auto">SSH</li></ul><details><summary>Project details<span class="visually-hidden"> for SSH Configuration Lab</span></summary><p>I used a local SSH configuration file to map a short alias to a server and username, so I could reuse the connection settings.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div></div>
   </section>
@@ -407,7 +416,7 @@ const persian = new Map([
  ['I build websites and desktop tools that help small teams track inventory, manage sales and make sense of their data.','برای تیم‌های کوچک وب‌سایت و نرم‌افزار دسکتاپ می‌سازم تا موجودی کالا را پیگیری کنند، فروش را مدیریت کنند و از داده‌هایشان برای تصمیم‌گیری استفاده کنند.'],
  ['View work','مشاهدهٔ نمونه‌کارها'],['Start a project','شروع یک پروژه'],['01 / Work','۰۱ / نمونه‌کارها'],['Selected projects','پروژه‌های منتخب'],
  ['In development','در حال توسعه'],['A pharmacy management system for medicines, stock and sales.','سیستم مدیریت دواخانه برای ثبت دواها، پیگیری موجودی و مدیریت فروش.'],
- ['Back to overview','بازگشت به معرفی'],['Project details','جزئیات پروژه'],['for Pharmacy PRO','Pharmacy PRO'],
+ ['View screenshots ↗','مشاهدهٔ تصاویر ↗'],['Back to overview','بازگشت به معرفی'],['Project details','جزئیات پروژه'],['for Pharmacy PRO','Pharmacy PRO'],
  ['Staff can track medicine batches and expiry dates, record purchases and sales, and process returns. Managers can review expenses and profit reports.','کارکنان می‌توانند شمارهٔ بچ و تاریخ انقضای دواها را پیگیری و خرید، فروش و برگشت کالا را ثبت کنند. مدیران نیز می‌توانند هزینه‌ها و گزارش سود و زیان را بررسی کنند.'],
  ['Discuss a similar project','دربارهٔ پروژه‌ای مشابه صحبت کنیم'],
  ['Prototype','نمونهٔ اولیه'],['Inventory Management','مدیریت موجودی'],['for Inventory Management','مدیریت موجودی'],
@@ -484,7 +493,7 @@ function setupLanguages(){
 }
 function suggest(subject,card){
   subject.dataset.card=[...document.querySelectorAll('.flip-card')].indexOf(card);
-  subject.value=(isFa()?'درخواست پروژه: ':'Project inquiry: ')+card.querySelector('h3').textContent;
+  subject.value=(isFa()?'درخواست پروژه: ':'Project inquiry: ')+card.querySelector('h3').textContent.replace(' ↗','');
   subject.dataset.suggestion=subject.value;
 }
 // Enhance native details only when scripting is available.
@@ -512,6 +521,17 @@ function setupCards(){
     back.firstChild.append(glyph);
     const close=back.querySelector('button');
     close.before(front.querySelector('h3').cloneNode(true),details.querySelector('p'),details.querySelector('a'));
+    const page=front.querySelector('h3 a');
+    if(page){
+      const link=document.createElement('a');
+      link.href=page.href;
+      link.className='gallery-link';
+      link.textContent='View screenshots ↗';
+      back.querySelector('.similar').before(link);
+      back.addEventListener('click',e=>{
+        if(!e.target.closest('a,button'))location.assign(page.href);
+      });
+    }
     back.inert=true;
     rotor.append(front,back);
     card.append(rotor);
@@ -541,6 +561,10 @@ function setupCards(){
       if(automatic&&!card.contains(document.activeElement))reset(false);
     });
     front.addEventListener('click',e=>{
+      if(page && !e.target.closest('button')){
+        if(!e.target.closest('a'))location.assign(page.href);
+        return;
+      }
       automatic=e.pointerType==='mouse' && document.documentElement.classList.contains('motion');
       flip(true,e.detail===0);
     });
@@ -681,6 +705,10 @@ function setupMotion() {
   }
 }
 setupMotion();
+if(new URLSearchParams(location.search).get('project')==='pharmacy'){
+  const subject=document.querySelector('[name=subject]');
+  if(!subject.value)suggest(subject,document.querySelector('.flip-card'));
+}
 </script>
 <script src="./ga-config.js?v=2"></script>
 <script src="./measurement.js?v=glass"></script>
