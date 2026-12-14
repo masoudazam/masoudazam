@@ -11,9 +11,9 @@ const config=window.portfolioGA;
 let token='', expires, request, totals;
 const state=document.querySelector('.sample');
 function disconnect(message){
-  clearTimeout(expires);
+  clearTimeout(expires);clearTimeout(pendingRefresh);
   request?.abort();
-  token='';rows=[];render();
+  token='';totals=undefined;rows=[];render();
   state.textContent='GA4 · Signed out';state.classList.remove('connected');
   $('dates').textContent='';$('report').hidden=true;
   $('table').replaceChildren();$('cards').replaceChildren();
@@ -65,6 +65,8 @@ function initGoogle(){
   script.onerror=()=>{$('status').textContent='Google sign-in could not load. Check your connection and reload.'};
   document.head.append(script);
 }
+// Clear the in-memory session before a page is stored in browser history.
+window.addEventListener('pagehide',()=>{if(token)disconnect('Signed out of this dashboard.')});
 $('logout').onclick=()=>disconnect('Signed out of this dashboard.');
 $('reload').onclick=refresh;
 
@@ -78,16 +80,22 @@ async function loadData(days,signal){
   const ago=n=>n+'daysAgo';
   // Separate aggregate reports avoid double counting returning users in the total.
   const response=await fetch('https://analyticsdata.googleapis.com/v1beta/properties/'+config.propertyId+':batchRunReports',{
-    method:'POST',signal,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    method:'POST',signal,cache:'no-store',credentials:'omit',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
     body:JSON.stringify({requests:[report(ago(2*days-1),'today',[{name:'date'}]),
       report(ago(days-1),'today'),report(ago(2*days-1),ago(days))]})
   });
   if(response.status===401)throw Error('expired');
+  if(response.status===429)throw Error('quota');
   if(response.status===403)throw Error('Check GA4 property access and enable the Google Analytics Data API in Google Cloud.');
   if(!response.ok)throw Error('GA4 report unavailable. Check the property ID and retry.');
   const [daily,current,prior]=(await response.json()).reports;
   if(!daily.rows?.length)return [];
-  const count=row=>Number(row.metricValues[0].value);
+  const count=row=>{
+    const value=row.metricValues[0].value;
+    if(!/^\d+$/.test(value)||!Number.isSafeInteger(Number(value)))throw Error('Invalid count');
+    return Number(value);
+  };
+  if(signal.aborted)return [];
   totals=[current,prior].map(r=>r.rows?.length?count(r.rows[0]):0);
   const counts=new Map(daily.rows.map(row=>[row.dimensionValues[0].value,count(row)]));
   // Fill absent dates in the GA4 property's reporting timezone.
@@ -179,11 +187,34 @@ function render(){
       scales:{x:{grid:{display:false},border:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:innerWidth<680?4:11,color:color('muted'),padding:10}},
         y:{beginAtZero:true,grid:{color:color('grid')},border:{display:false},ticks:{maxTicksLimit:6,color:color('muted'),callback:number,padding:10}}}}}));
   const compare=$('compare').checked;
-  $('table').innerHTML='<table><thead><tr><th>Current</th><th>Visitors</th>'+(compare?'<th>Previous</th><th>Visitors</th>':'')+'</tr></thead><tbody>'+
-    now.map((item,i)=>'<tr><td>'+item.period+'</td><td>'+number(item.count)+'</td>'+(compare?'<td>'+before[i].period+'</td><td>'+number(before[i].count)+'</td>':'')+'</tr>').join('')+'</tbody></table>';
+  const table=document.createElement('table');
+  const header=table.createTHead().insertRow();
+  for(const label of compare?['Current','Visitors','Previous','Visitors']:['Current','Visitors']){
+    const cell=document.createElement('th');
+    cell.textContent=label;
+    header.append(cell);
+  }
+  const body=table.createTBody();
+  now.forEach((item,i)=>{
+    const row=body.insertRow();
+    for(const entry of compare?[item,before[i]]:[item]){
+      row.insertCell().textContent=entry.period;
+      row.insertCell().textContent=number(entry.count);
+    }
+  });
+  $('table').replaceChildren(table);
 }
+// Client-side pacing only. Google enforces API permissions and quotas.
+let nextRequest=0, pendingRefresh;
 async function refresh(){
+  clearTimeout(pendingRefresh);
   if(!token)return;
+  const delay=nextRequest-Date.now();
+  if(delay>0){
+    pendingRefresh=setTimeout(refresh,delay);
+    return;
+  }
+  nextRequest=Date.now()+2000;
   request?.abort();
   const controller=request=new AbortController();
   $('dates').textContent='';
@@ -192,6 +223,7 @@ async function refresh(){
   rows=[];render();
   try{
     const days=Number($('range').value);
+    if(![7,30,90].includes(days))throw Error('Invalid range');
     const result=await loadData(days,controller.signal);
     if(controller.signal.aborted)return;
     rows=result;
@@ -200,6 +232,7 @@ async function refresh(){
     $('report').hidden=false;render();$('status').hidden=true;$('export').disabled=false;
   }catch(error){
     if(controller.signal.aborted)return;
+    if(error.message==='quota'){nextRequest=Date.now()+60000;$('status').textContent='Google request limit reached. Try again in a minute.';return;}
     if(error.message==='expired')return disconnect('Session expired. Sign in again.');
     rows=[];$('report').hidden=true;
     $('status').innerHTML='Could not display visitor data.<button>Retry</button>';
