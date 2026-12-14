@@ -1,0 +1,16 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.sql
+*.bak
+*.log
+*.map
+node_modules/
+.DS_Store
+credentials*.json
+service-account*.json
