@@ -1,8 +1,29 @@
 const q=s=>document.querySelector(s),dialog=q('dialog');
 let current=0,fa=false;
+const switches=q('.switches');
+let shotLang='en',theme='light';
+function photo(name){
+ const prefix=switches && (shotLang!=='en'||theme!=='light') ? shotLang+'-'+theme+'-' : '';
+ return prefix+name+'.webp';
+}
+function updateVariants(){
+ if(!switches)return;
+ for(const btn of switches.querySelectorAll('button')){
+  btn.setAttribute('aria-pressed',btn.dataset.shot===shotLang || btn.dataset.theme===theme);
+ }
+ thumbnails.forEach((btn,i)=>btn.firstChild.src=photo(slides[i][0]));
+}
+if(switches) switches.addEventListener('click',event=>{
+ const btn=event.target.closest('button');
+ if(!btn)return;
+ shotLang=btn.dataset.shot||shotLang;
+ theme=btn.dataset.theme||theme;
+ updateVariants();
+ show(current);
+});
 const thumbnails=slides.map(([name],i)=>{
  const btn=document.createElement('button'),img=new Image();
- img.src=name+'.webp';img.alt='';btn.append(img);q('.picker').append(btn);
+ img.alt='';btn.append(img);q('.picker').append(btn);
  btn.onclick=()=>show(i);return btn;
 });
 function show(index){
@@ -12,8 +33,8 @@ function show(index){
   btn.setAttribute('aria-label',slides[i][fa?2:1]);
   btn.setAttribute('aria-pressed',i===current);
  });
- for(const img of [q('.preview img'),q('dialog img')]){img.src=s[0]+'.webp';img.alt=title}
- q('.caption b').textContent='0'+(current+1)+' / 05';
+ for(const img of [q('.preview img'),q('dialog img')]){img.src=photo(s[0]);img.alt=title+(switches?' · '+shotLang+' · '+theme:'')}
+ q('.caption b').textContent='0'+(current+1)+' / '+String(slides.length).padStart(2,'0');
  q('dialog b').textContent=q('.caption h2').textContent=title;
  q('.caption p').textContent=s[fa?4:3];
  q('.large').scrollLeft=0;
@@ -22,6 +43,9 @@ const labels=[...document.querySelectorAll('[data-fa]')].map(el=>[el,el.textCont
 const langs=document.querySelectorAll('.langs button');
 function apply(lang){
  fa=lang==='fa-AF';
+ shotLang=fa?'fa':'en';
+ if(switches)updateVariants();
+ else thumbnails.forEach((btn,i)=>btn.firstChild.src=photo(slides[i][0]));
  document.documentElement.lang=lang;document.documentElement.dir=fa?'rtl':'ltr';
  labels.forEach(([el,en])=>el.textContent=fa?el.dataset.fa:en);
  langs.forEach(el=>el.setAttribute('aria-pressed',el.lang===lang));
