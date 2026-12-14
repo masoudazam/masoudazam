@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-YmdW1VX0yIW2ouaP6FcAGmogdpkIYwQfPSocCISivDE='; script-src 'self' https://www.googletagmanager.com 'sha256-7s3ZiPRBZNXxRBNYEVPnqFzhSVcPlREt0aAszbH5lnY='; font-src data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-WAsoU7133l0/DU+DTJNF5noByQffJJDdTJFP5eF/HV0='; script-src 'self' https://www.googletagmanager.com 'sha256-pBdxiJuah9TYs8ciMytCVGDhVARJS6ldFaPKlIzZPgU='; font-src data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -374,6 +374,21 @@ main h2{font-size:clamp(42px,5vw,86px)}
  .featured .jump,.featured span span{font-size:.75rem}
  .featured img{width:23%}
 }
+#home h1{font-size:clamp(34px,4.4vw,72px);line-height:1.12;text-wrap:balance;margin-top:14px}
+#home .role{font-size:clamp(20px,1.85vw,32px);line-height:1.35;text-wrap:balance}
+[dir=rtl] #home h1,[dir=rtl] #home .role{line-height:1.5}
+#home>div:first-child>p{margin-block:12px 20px;max-width:48ch}
+@media(min-width:992px){#home{padding-block:24px}#home>div:first-child>p{font-size:1rem;line-height:1.55}#home h1{font-size:clamp(36px,3.45vw,64px)}}
+.specialties{display:flex;flex-wrap:wrap;gap:4px 14px;color:#ffe0be;font-size:.92rem;font-weight:750;margin-top:15px}
+@media(prefers-reduced-motion:no-preference){
+ .motion .specialties{display:grid}
+ .motion .specialties span{grid-area:1/1;animation:skill 9s infinite}
+ .motion .specialties span:nth-child(2){animation-delay:-6s}
+ .motion .specialties span:nth-child(3){animation-delay:-3s}
+ @keyframes skill{0%,27%{opacity:1;transform:none}33%,94%{opacity:0;transform:translateY(-4px)}95%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+}
+#contact h2{font-size:clamp(36px,4vw,62px);text-wrap:balance;line-height:1.25}
+@media(max-width:480px){#home .btn{padding-inline:7px;font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -394,9 +409,10 @@ main h2{font-size:clamp(42px,5vw,86px)}
   <section id="home" tabindex="-1" class="row align-items-center">
     <div class="col-lg-7">
       <div class="available">Available for new projects</div>
-      <h1>Masoud Azam<span>.</span><br><span class="role">Software developer</span></h1>
-      <p>I build websites and desktop tools that help small teams track inventory, manage sales and make sense of their data.</p>
-      <div class="d-flex flex-wrap gap-3"><a class="btn btn-primary" href="#projects">View work <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a><a class="btn btn-outline-dark" href="#contact">Start a project <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
+      <h1>Hi, I’m Masoud Azam.<span class="role">I build websites and software that make your work easier.</span></h1>
+      <div class="specialties"><span>Web Developer</span><span>Software Developer</span><span>Database Designer</span></div>
+      <p>Whether you need a website to introduce your business, a system to manage purchases, sales and inventory, or help bringing an idea to life, let’s build it together.</p>
+      <div class="d-flex flex-wrap gap-3"><a class="btn btn-primary" href="#projects">Explore my work <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a><a class="btn btn-outline-dark" href="#contact">Let's talk <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
       <a class="featured" href="pharmacy/">
         <img src="pharmacy/overview.webp" width="104" height="65" alt="">
         <span><b dir="ltr">Pharmacy PRO</b><span>In development</span></span>
@@ -416,8 +432,8 @@ main h2{font-size:clamp(42px,5vw,86px)}
   </section>
   <section id="projects">
     <small>01 / Work</small><h2>Selected projects</h2>
-    <div class="row g-4"><div class="col-lg-4"><article class="card h-100"><a class="cover demo-cover" href="pharmacy/" tabindex="-1" aria-label="Pharmacy PRO"><img src="pharmacy/overview.webp" loading="lazy" alt=""><svg viewBox="0 0 100 80"><path d="M39 8h22v21h21v22H61v21H39V51H18V29h21Z"/></svg></a><div class="card-body"><small>In development</small><h3><a href="pharmacy/">Pharmacy PRO ↗</a></h3><p>A pharmacy management system for medicines, stock and sales.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">ASP.NET Core</li><li dir="auto">SQL Server</li></ul><a class="direct" href="pharmacy/">View project ↗</a><details><summary>Project details<span class="visually-hidden"> for Pharmacy PRO</span></summary><p>Staff can track medicine batches and expiry dates, record purchases and sales, and process returns. Managers can review expenses and profit reports.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
-<div class="col-lg-4"><article class="card h-100"><a class="cover demo-cover" href="inventory/" tabindex="-1" aria-label="Inventory PRO"><img src="inventory/overview.webp" loading="lazy" alt=""><svg viewBox="0 0 100 80"><path d="M50 5 84 22v36L50 75 16 58V22Z M16 22l34 18 34-18M50 40v35M33 14l34 17v13"/></svg></a><div class="card-body"><small>Prototype</small><h3><a href="inventory/">Inventory PRO ↗</a></h3><p>A bilingual Windows app for stock, sales and profit tracking.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">Windows Forms</li><li dir="auto">SQL Server</li></ul><a class="direct" href="inventory/">View project ↗</a><details><summary>Project details<span class="visually-hidden"> for Inventory PRO</span></summary><p>Track low stock, receive purchases and issue invoices. The financial dashboard shows how sales, costs and expenses affect profit.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
+    <div class="row g-4"><div class="col-lg-4"><article class="card h-100"><a class="cover demo-cover" href="pharmacy/" tabindex="-1" aria-label="Pharmacy PRO"><img src="pharmacy/overview.webp" loading="lazy" alt=""><svg viewBox="0 0 100 80"><path d="M39 8h22v21h21v22H61v21H39V51H18V29h21Z"/></svg></a><div class="card-body"><small>In development</small><h3><a href="pharmacy/">Pharmacy PRO ↗</a></h3><p>Manage a pharmacy from registering medicines and tracking expiry dates to recording sales and calculating profit.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">ASP.NET Core</li><li dir="auto">SQL Server</li></ul><a class="direct" href="pharmacy/">View project ↗</a><details><summary>Project details<span class="visually-hidden"> for Pharmacy PRO</span></summary><p>Staff can track medicine batches and expiry dates, record purchases and sales, and process returns. Managers can review expenses and profit reports.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
+<div class="col-lg-4"><article class="card h-100"><a class="cover demo-cover" href="inventory/" tabindex="-1" aria-label="Inventory PRO"><img src="inventory/overview.webp" loading="lazy" alt=""><svg viewBox="0 0 100 80"><path d="M50 5 84 22v36L50 75 16 58V22Z M16 22l34 18 34-18M50 40v35M33 14l34 17v13"/></svg></a><div class="card-body"><small>Prototype</small><h3><a href="inventory/">Inventory PRO ↗</a></h3><p>Manage inventory, purchases, sales and financial reports in one bilingual Windows app.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">Windows Forms</li><li dir="auto">SQL Server</li></ul><a class="direct" href="inventory/">View project ↗</a><details><summary>Project details<span class="visually-hidden"> for Inventory PRO</span></summary><p>Track low stock, receive purchases and issue invoices. The financial dashboard shows how sales, costs and expenses affect profit.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
 <div class="col-lg-4"><article class="card h-100"><div class="cover" aria-hidden="true"><svg viewBox="0 0 100 80"><rect x="9" y="9" width="82" height="62" rx="8"/><path d="M9 25h82M22 17h1m8 0h1M28 36l11 10-11 10m21 0h18"/></svg></div><div class="card-body"><small>Practical lab</small><h3>SSH Configuration Lab</h3><p>A Linux lab that simplifies remote connections with SSH aliases.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">Linux</li><li dir="auto">Ubuntu Server</li><li dir="auto">SSH</li></ul><details><summary>Project details<span class="visually-hidden"> for SSH Configuration Lab</span></summary><p>I used a local SSH configuration file to map a short alias to a server and username, so I could reuse the connection settings.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div></div>
   </section>
   <section id="about" class="row gy-3">
@@ -434,8 +450,8 @@ main h2{font-size:clamp(42px,5vw,86px)}
 <div class="col-sm-6 col-lg-3"><article><h3>Tools &amp; platforms</h3><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">Visual Studio</li><li dir="auto">VS Code</li><li dir="auto">Linux</li><li dir="auto">VMware</li></ul></article></div></div>
   </section>
   <section id="contact" class="row gy-3">
-    <div><small>04 / Contact</small><h2>Let's talk.</h2>
-      <p>What takes too much time in your business? Tell me how you handle it today and what you’d like to change.</p>
+    <div><small>04 / Contact</small><h2>Have an idea? Let's talk.</h2>
+      <p>You don’t need a complete plan. Just tell me what you have in mind.</p>
       <a class="accent" id="email" href="mailto:masoudazam4@gmail.com">masoudazam4@gmail.com</a>
       <p><a href="https://github.com/masoudazam" rel="noreferrer">GitHub <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></p>
     </div>
@@ -458,17 +474,19 @@ main h2{font-size:clamp(42px,5vw,86px)}
 const persian = new Map([
  ['Skip to content','رفتن به محتوای اصلی'],['Home','خانه'],['Projects','پروژه‌ها'],['About','دربارهٔ من'],['Skills','مهارت‌ها'],['Contact','تماس'],
  ["Let's talk",'گفت‌وگو کنیم'],['Available for new projects','آمادهٔ همکاری در پروژه‌های جدید'],
- ['Masoud Azam','مسعود اعظم'],['Software developer','توسعه‌دهندهٔ نرم‌افزار'],
- ['I build websites and desktop tools that help small teams track inventory, manage sales and make sense of their data.','برای تیم‌های کوچک وب‌سایت و نرم‌افزار دسکتاپ می‌سازم تا موجودی کالا را پیگیری کنند، فروش را مدیریت کنند و از داده‌هایشان برای تصمیم‌گیری استفاده کنند.'],
+ ['Hi, I’m Masoud Azam.','سلام، من مسعود اعظم هستم.'],
+ ['I build websites and software that make your work easier.','وب‌سایت و نرم‌افزار می‌سازم تا کارتان آسان‌تر شود.'],
+ ['Web Developer','طراح وب‌سایت'],['Software Developer','توسعه‌دهندهٔ نرم‌افزار'],['Database Designer','طراح پایگاه داده'],
+ ['Whether you need a website to introduce your business, a system to manage purchases, sales and inventory, or help bringing an idea to life, let’s build it together.','اگر برای معرفی کسب‌وکارتان به یک وب‌سایت نیاز دارید، می‌خواهید خرید، فروش و موجودی‌تان را بهتر مدیریت کنید یا ایده‌ای دارید که می‌خواهید عملی شود، بیایید باهم آن را بسازیم.'],
  ['View project ↗','دیدن پروژه ↗'],
  ['This form opens a draft in your email app. Only you can send it.','این فرم فقط پیش‌نویس را در برنامهٔ ایمیل شما باز می‌کند. ارسال پیام با خود شماست.'],
- ['View work','دیدن نمونه‌کارها'],['Start a project','شروع یک پروژه'],['01 / Work','۰۱ / نمونه‌کارها'],['Selected projects','پروژه‌های منتخب'],
- ['In development','در حال توسعه'],['A pharmacy management system for medicines, stock and sales.','سیستم مدیریت دواخانه برای ثبت دواها، پیگیری موجودی و مدیریت فروش.'],
+ ['Explore my work','دیدن نمونه‌کارها'],['01 / Work','۰۱ / نمونه‌کارها'],['Selected projects','پروژه‌های منتخب'],
+ ['In development','در حال توسعه'],['Manage a pharmacy from registering medicines and tracking expiry dates to recording sales and calculating profit.','مدیریت دواخانه، از ثبت دوا و پیگیری تاریخ انقضا تا فروش و محاسبهٔ سود.'],
  ['View screenshots ↗','مشاهدهٔ تصاویر ↗'],['Back to overview','بازگشت به معرفی'],['Project details','جزئیات پروژه'],['for Pharmacy PRO','Pharmacy PRO'],
  ['Staff can track medicine batches and expiry dates, record purchases and sales, and process returns. Managers can review expenses and profit reports.','کارکنان می‌توانند شمارهٔ بچ و تاریخ انقضای دواها را پیگیری و خرید، فروش و برگشت کالا را ثبت کنند. مدیران نیز می‌توانند هزینه‌ها و گزارش سود و زیان را بررسی کنند.'],
  ['Discuss a similar project','دربارهٔ پروژه‌ای مشابه صحبت کنیم'],
  ['Prototype','نمونهٔ اولیه'],['Inventory Management','مدیریت موجودی'],['for Inventory PRO','مدیریت موجودی'],
- ['A bilingual Windows app for stock, sales and profit tracking.','برنامهٔ دوزبانهٔ ویندوز برای مدیریت موجودی، فروش و سود.'],
+ ['Manage inventory, purchases, sales and financial reports in one bilingual Windows app.','مدیریت موجودی، خرید، فروش و گزارش‌های مالی در یک برنامهٔ دوزبانهٔ ویندوز.'],
  ['Track low stock, receive purchases and issue invoices. The financial dashboard shows how sales, costs and expenses affect profit.','کمبود کالا را ببینید، خریدها را ثبت کنید و فاکتور صادر کنید. داشبورد مالی تأثیر فروش، بهای کالا و مصارف را بر سود نشان می‌دهد.'],
  ['Practical lab','تمرین عملی'],['SSH Configuration Lab','تمرین تنظیمات SSH'],['for SSH Configuration Lab','تمرین تنظیمات SSH'],
  ['A Linux lab that simplifies remote connections with SSH aliases.','تمرینی در لینوکس برای ساده‌تر کردن اتصال از راه دور با نام‌های مستعار در SSH.'],
@@ -478,8 +496,8 @@ const persian = new Map([
  ['My inventory project brings those interests together. A simple question like “What’s our stock worth?” shapes how I design the tables, calculate totals and present the answer on screen.','در پروژهٔ مدیریت موجودی، هر دو علاقه‌ام را دنبال می‌کنم. پرسش ساده‌ای مثل «ارزش کالاهای موجود در انبار چقدر است؟» به من کمک می‌کند تا جدول‌ها را طراحی کنم، مجموع ارزش کالاها را حساب کنم و نتیجه را روی صفحه نشان دهم.'],
  ['Get in touch','با من تماس بگیرید'],['03 / Skills','۰۳ / مهارت‌ها'],['Tools I work with','ابزارهایی که با آن‌ها کار می‌کنم'],
  ['Programming','برنامه‌نویسی'],['Web development','توسعهٔ وب'],['Databases','پایگاه‌های داده'],['Database design','طراحی پایگاه داده'],['Tools & platforms','ابزارها و پلتفرم‌ها'],
- ['04 / Contact','۰۴ / تماس'],["Let's talk.",'گفت‌وگو کنیم.'],
- ['What takes too much time in your business? Tell me how you handle it today and what you’d like to change.','کدام بخش کارتان بیش از حد وقت می‌گیرد؟ برایم بنویسید که حالا آن را چطور انجام می‌دهید و چه چیزی را می‌خواهید تغییر دهید.'],
+ ['04 / Contact','۰۴ / تماس'],["Have an idea? Let's talk.",'ایده‌ای دارید؟ بیایید صحبت کنیم.'],
+ ['You don’t need a complete plan. Just tell me what you have in mind.','لازم نیست از قبل همه‌چیز را برنامه‌ریزی کرده باشید. کافی است برایم بگویید چه چیزی در ذهن دارید.'],
  ['Full name','نام و نام خانوادگی'],['Email address','آدرس ایمیل'],['Subject','موضوع'],['Message','پیام'],['Open email draft','باز کردن پیش‌نویس ایمیل'],
  ['Review and send the draft in your email app. You can also email me directly.','پیش‌نویس را در برنامهٔ ایمیل خود بررسی و ارسال کنید. می‌توانید مستقیماً هم به من ایمیل بفرستید.'],
  ['This draft is too long for some email apps. Shorten it or copy your message into an email.','متن برای برخی برنامه‌های ایمیل بیش از حد طولانی است. آن را کوتاه کنید یا در یک ایمیل کپی کنید.'],
