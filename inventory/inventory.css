@@ -1,0 +1,4 @@
+.screen,dialog{background:#142239}
+.preview img,.picker img{aspect-ratio:1280/770;object-fit:contain;background:white}
+.large img{min-width:1120px}
+@media(max-width:380px){h1{font-size:10.6vw}}
