@@ -7,7 +7,10 @@
   options.hidden = false;
   panel.querySelector('.dismiss').onclick = () => panel.close('');
   panel.addEventListener('keydown', event => { if(event.key==='Escape') panel.close(''); });
-  options.onclick = () => panel.show();
+  options.onclick = () => {
+    if (panel.open) panel.close('');
+    panel.showModal();
+  };
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
   function start() {
@@ -34,5 +37,5 @@
     else window['ga-disable-'+id]=false;
   };
   if(choice==='allow') start();
-  else if(choice!=='deny') panel.show();
+  else if(choice!=='deny') panel.open=true;
 })();
