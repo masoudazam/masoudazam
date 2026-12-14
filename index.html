@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-9f4UAbwxibe6jygRQyX8wQK0ndwZS5QlGk8LlC7giAw='; script-src 'self' https://www.googletagmanager.com 'sha256-qiFlPenJ+g0C0+DRwsE4eKdje/4VidNwxB9kU1nDFl0='; font-src data:; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-/6wReD7pniEPc0xIi5oa+GF8Po3V1kT93qbsqfTU3Nk='; script-src 'self' https://www.googletagmanager.com 'sha256-lfbNTIBwEhY9fl4zkddHDr1vmD8isTIkdznC/IFzeu0='; font-src data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
   <title>Masoud Azam | Software development portfolio</title>
@@ -99,7 +99,6 @@ h1{font-size:clamp(3rem,6.5vw,5.6rem);line-height:1.03;letter-spacing:-.065em}
 h1 .role{display:block;font-size:.6em;letter-spacing:-.05em;margin-top:14px;font-weight:650}
 p{color:#bebdc7}
 #home p{max-width:44ch;margin-top:26px}
-.stage canvas{width:112%;margin-left:-6%;display:block}
 small{font-family:ui-monospace,monospace;font-weight:600}
 section{padding-block:62px}
 .card{background:#19191e;border-color:var(--line);color:var(--ink)}
@@ -119,8 +118,6 @@ li{background:#2b2b35;color:#dedee8}
   .motion .btn:hover{transform:translateY(-3px)}
 }
 @media(max-width:991px){
-  #home .stage{max-width:420px;margin:auto}
-  .stage canvas{width:100%;margin:24px auto 0}
   #links{gap:14px}
 }
 @media(max-width:760px){
@@ -129,7 +126,6 @@ li{background:#2b2b35;color:#dedee8}
   #links{justify-content:space-between;gap:5px;font-size:.82rem}
   h1{font-size:clamp(2.5rem,11vw,4rem)}
   h1 .role{font-size:.61em}
-  #home .stage{max-width:310px}
   #home{padding-block:38px 22px}
   #home .btn{padding:12px 14px;font-size:.91rem}
   .raised{box-shadow:none}
@@ -161,8 +157,6 @@ li{background:#2b2b35;color:#dedee8}
 [dir=rtl] li{unicode-bidi:isolate}
 @media(min-width:761px) and (max-width:991px){.navbar{gap:10px}.talk{display:none}}
 @media(max-width:400px){.navbar{gap:6px}.brand{font-size:25px}#menu{padding:9px 11px;font-size:14px}.languages button{min-width:38px;padding:0 5px}}
-@media(min-width:992px){[dir=rtl] .stage canvas{margin-left:0;margin-right:-6%}}
-#home .stage{overflow:clip}
 /* Glass surfaces use an opaque fallback and never blur foreground text. */
 :root{--line:#ffffff21;--pane:#1d1c29;--rim:1px solid #ffffff26;--frost:blur(22px) saturate(135%);--shine:inset 0 1px 0 #ffffff15,0 16px 40px #05030f38;--axis:78%}
 [dir=rtl]{--axis:22%}
@@ -192,11 +186,6 @@ header,header.raised{top:0;padding:16px 0 0;background:none;backdrop-filter:none
 .available:before{width:7px;height:7px;box-shadow:0 0 10px #79efc08c}
 h1 .role{background:linear-gradient(105deg,#ffbf91,#ff9976 45%,#dbacf8 88%);background-clip:text;color:transparent;width:fit-content;padding-bottom:.09em}
 #home{padding-block:clamp(36px,4.4vw,72px)}
-#home .stage{isolation:isolate;position:relative}
-.stage:before,.stage:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-.stage:before{background:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 24%,transparent 73%)}
-.stage:after{inset:12% 4%;border-radius:50%;border:1px solid #ffd9e436;transform:rotate(-32deg) scaleY(.6);box-shadow:0 0 30px #ff9e8712}
-.stage canvas{filter:drop-shadow(0 14px 15px #10062052)}
 p{color:#cfccd8}
 #projects .card{overflow:hidden}
 #projects .col-lg-4{--tone:132,243,212}
@@ -265,6 +254,49 @@ p{color:#cfccd8}
 .front{cursor:pointer}
 #projects .face:focus-within{border-color:rgb(var(--tone))}
 @media(prefers-reduced-motion:reduce){.motion .rotor{transition:none}}
+/* Studio */
+html body,html[dir=rtl] body{overflow-x:clip;background:#191412;--purple:#ffd6b2}
+header,header.raised{background:#762d19;padding:0}
+header.raised{background:#251915f5}
+header .navbar,header.raised .navbar{background:none;box-shadow:none;border:0;border-radius:0;padding-inline:12px;backdrop-filter:none}
+#links,.languages button{color:#fff}
+.languages button[aria-pressed=true],.btn-primary,.btn-dark{background:#ffefd9;color:#482112;border-color:transparent;box-shadow:none}
+#home{isolation:isolate;position:relative;min-height:min(56vw,920px);padding-block:5vw;border:none}
+.studio{max-width:none;position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;overflow:hidden;background:#762d19;padding:0}
+.studio img{width:100%;height:100%;object-fit:cover;object-position:70% center;mask-image:linear-gradient(transparent,#000 12%);animation:drift 12s ease-in-out infinite alternate paused}
+.motion .studio img{animation-play-state:running}
+@keyframes drift{to{scale:1.035}}
+[dir=rtl] .studio img{transform:scaleX(-1)}
+#home>div:first-child{width:46%}
+html[dir=ltr] :is(h1,main h2,.brand){font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em}
+#home h1{font-size:min(6.7vw,86px);margin:24px 0 0;color:#fff5e8}
+#home h1 span{color:inherit}
+#home .role{font-size:.42em;font-weight:400;letter-spacing:normal;color:#ffdfc3}
+#home p{color:#ffefe4;font-size:clamp(16px,1.18vw,20px);line-height:1.7;max-width:41ch}
+#home .available{background:none;border:none;padding:0;color:#fff2e4}
+#home .btn-outline-dark{border-color:#ffffff87}
+main h2{font-size:clamp(42px,5vw,86px)}
+#about,#skills{background:#faf5ec;box-shadow:0 0 0 100vmax #faf5ec;clip-path:inset(0 -100vmax);color:#2d211c;border:0;--purple:#90391c}
+#about p,#skills li,#skills h3,#about h2,#skills h2{color:#40312b}
+#skills{border-top:1px solid #dfd3c4}
+#skills article{background:none;box-shadow:none;border:none;border-radius:0;padding:0;backdrop-filter:none}
+#skills li{background:#efe7da;border-color:#ded2bf}
+#contactForm,#privacy{background:#30231ff5}
+@media(max-width:1100px){
+ #home .btn{padding:12px 14px}
+ #home .d-flex{gap:8px!important}
+}
+@media(max-width:991px){
+ #home{padding:40px 0 0}
+ #home>div:first-child{width:100%}
+ #home h1{font-size:clamp(39px,12vw,86px)}
+ #home p{margin-block:18px;max-width:54ch}
+ .studio{position:relative;left:auto;transform:none;width:100vw;max-width:none;flex:none;height:min(92vw,540px);margin:0 calc(50% - 50vw)}
+ .studio img{object-position:95% center}
+ #home:before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:#762d19;z-index:-1}
+}
+@media(min-width:1600px){#home{min-height:56vw}#home>div:first-child{width:43%}#home h1{font-size:74px}}
+@media(min-width:1600px){#home{margin-inline:calc(50% - 39vw)}#home>div:first-child{width:42%}#home h1{font-size:5.6vw}}
 </style>
 </head>
 <body>
@@ -289,13 +321,7 @@ p{color:#cfccd8}
       <p>I build websites and desktop tools that help small teams track inventory, manage sales and make sense of their data.</p>
       <div class="d-flex flex-wrap gap-3"><a class="btn btn-primary" href="#contact">Start a project <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a><a class="btn btn-outline-dark" href="#projects">View work <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
     </div>
-    <div class="col-lg-5 stage"><canvas width="560" height="500" aria-hidden="true"></canvas>
-<noscript><svg viewBox="0 0 440 400" fill="none" stroke="#ff966b" stroke-width="28" aria-hidden="true">
-<ellipse cx="220" cy="200" rx="173" ry="79"/>
-<ellipse cx="220" cy="200" rx="173" ry="79" transform="rotate(60 220 200)"/>
-<ellipse cx="220" cy="200" rx="173" ry="79" transform="rotate(-60 220 200)"/>
-</svg></noscript>
-</div>
+    <div class="studio" aria-hidden="true"><img src="studio.webp" fetchpriority="high" alt=""></div>
   </section>
   <section id="projects">
     <small>01 / Work</small><h2>Selected projects</h2>
@@ -563,16 +589,14 @@ setupContact(document.querySelector('form'), document.querySelector('#email').hr
 setupNavigation(document.querySelector('#menu'), document.querySelector('#links'),
   window.matchMedia('(max-width: 760px)'));
 
-// Animation state is shared by the canvas, card effects and page transitions.
+// Animation state is shared by the studio, card effects and page transitions.
 function setupMotion() {
   const toggle = document.querySelector('#motion');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const canvas = document.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
   const header = document.querySelector('header');
   const links = [...document.querySelectorAll('#links a')];
   const sections = links.map(link => document.querySelector(link.hash));
-  let enabled, visible = false, frame = 0, time = 0, last = 0;
+
 
   function highlight() {
     header.classList.toggle('raised', scrollY > 10);
@@ -588,70 +612,15 @@ function setupMotion() {
   addEventListener('resize',highlight);
   highlight();
 
-  // Project a trefoil curve into screen space and paint its rings back to front.
-  const {sin, cos, PI, hypot, atan2} = Math;
-  function point(t) {
-    const a = 2*t + .36 + .25*sin(time*.5);
-    const radius = 136 + 59*cos(3*t + time*.38);
-    return [radius*cos(a), radius*sin(a), 90*sin(3*t + time*.38)];
-  }
-  function draw() {
-    if (!ctx) return;
-    ctx.clearRect(0,0,560,500);
-    const rings = [];
-    for (let i = 0; i < 236; i++) {
-      const t = i*2*PI/236;
-      const [x,y,z] = point(t);
-      const [u,v,w] = point(t+.001);
-      const size = 52 + 8*sin(4*t+time);
-      rings.push({x,y,z,size,angle:atan2(v-y,u-x),minor:size*Math.abs(w-z)/hypot(u-x,v-y,w-z)});
-    }
-    rings.sort((a,b)=>a.z-b.z);
-    for (const r of rings) {
-      const light = (r.z+90)/180;
-      ctx.beginPath();
-      ctx.ellipse(280+r.x,250+r.y,r.minor,r.size,r.angle,0,2*PI);
-      ctx.fillStyle = '#191327';
-      ctx.fill();
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = 'hsl('+(280+104*light)+' 98% '+(63+light*17)+'%)';
-      ctx.stroke();
-    }
-  }
-  function tick(now) {
-    if (now-last >= 32) {
-      time += Math.min(now-last,50)/1000;
-      last = now;
-      draw();
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function schedule() {
-    cancelAnimationFrame(frame);
-    if (enabled && visible && !document.hidden) frame = requestAnimationFrame(tick);
-  }
   function setMotion(on) {
-    enabled = on;
     document.documentElement.classList.toggle('motion', on);
     toggle.title = motionLabel(on);
     toggle.setAttribute('aria-label',toggle.title);
-    schedule();
   }
-  if (ctx) {
-    canvas.width = 1120;
-    canvas.height = 1000;
-    ctx.scale(2,2);
-    draw();
-    toggle.hidden = false;
-    toggle.addEventListener('click',()=>setMotion(!enabled));
-    preference.addEventListener('change',()=>setMotion(!preference.matches));
-    setMotion(!preference.matches);
-    new IntersectionObserver(([entry])=>{
-      visible = entry.isIntersecting;
-      schedule();
-    }).observe(canvas);
-    document.addEventListener('visibilitychange',schedule);
-  }
+  toggle.hidden = false;
+  toggle.addEventListener('click',()=>setMotion(!document.documentElement.classList.contains('motion')));
+  preference.addEventListener('change',()=>setMotion(!preference.matches));
+  setMotion(!preference.matches);
   const form = document.querySelector('#contactForm');
   for (const card of document.querySelectorAll('.flip-card')) {
     card.querySelector('.similar').addEventListener('click',()=>{
