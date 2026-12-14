@@ -83,3 +83,17 @@ dialog .bar{gap:6px;height:50px;font-size:12px}
 .guide :is(th,td){text-align:start;padding:9px 3px;border-bottom:1px solid #c7baaa}
 .guide th{color:#802f18}
 .guide a{display:inline-block;margin-top:24px}
+
+.variants .picker{grid-template-columns:repeat(6,minmax(0,1fr))}
+.switches,.switches div{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.switches{justify-content:space-between;margin-bottom:14px;gap:12px}
+.switches span{font-weight:700;font-size:14px;margin-inline-end:4px}
+.switches button{padding:6px 13px;font-size:14px;border-radius:30px;border:1px solid #cdbfb2}
+.switches button[aria-pressed=true]{background:#103941;color:white;border-color:#103941}
+.variants .picker img{aspect-ratio:34/27}
+@media(max-width:600px){
+ .switches div{width:100%}
+ .switches span{margin-inline-end:auto}
+ .variants .picker{grid-template-columns:repeat(3,1fr)}
+ .variants .picker button{min-width:0}
+}
