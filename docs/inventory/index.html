@@ -6,8 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="../assets/ma.svg">
 <title>Inventory PRO · Masoud Azam</title>
 <meta name="description" content="Explore Masoud Azam’s bilingual Windows inventory app, from stock alerts to a printable invoice and a profit report.">
-<link rel="stylesheet" href="../pharmacy/project.css?v=34"><link rel="stylesheet" href="inventory.css"><script defer src="project.js?v=2" integrity="sha256-bjs3MUATZ531uPgCk8Kuhku5O2dVwTm8TVKq9kmkDtw="></script>
-<script defer src="../gallery.js?v=33" integrity="sha256-MgQfBb3hCMwIi30G7UW4xkHeTf2yevXUFixVjD9/Eco="></script></head>
+<link rel="stylesheet" href="../pharmacy/project.css?v=81"><link rel="stylesheet" href="inventory.css?v=81"><script defer src="project.js?v=81" integrity="sha256-4F0LLAhTrKsxK6MKpcpElMWX7wt+C0r6LEdZ4Izc0fQ="></script>
+<script defer src="../gallery.js?v=81" integrity="sha256-mxFX5l0Vw5J7KZvcA0tmcCok9UOpn876qg5HuaxYgyE="></script></head>
 <body>
 <header><nav><a class="home" href="../#projects"><strong dir="ltr">MA<span>.</span></strong><span data-fa="همهٔ پروژه‌ها">All projects</span></a>
 <div dir="ltr" class="langs"><button lang="en" aria-pressed="true">ENG</button><button lang="fa-AF" aria-pressed="false">PRS</button></div></nav></header>
@@ -18,9 +18,21 @@
 <p class="step"><b data-fa="آنچه ساختم">What I built</b> <span data-fa="گردش موجودی، فاکتورهای فروش و گزارش سود را در یک برنامهٔ دوزبانهٔ ویندوز گرد آوردم.">I connected stock movements, sales invoices and a profit report in one bilingual Windows app.</span></p>
 <p class="step"><b data-fa="آنچه می‌بینید">What to look for</b> <span data-fa="فاکتور نمونهٔ ۶۵ دالری را با سود خالص ۱۸ دالری در داشبورد مالی مقایسه کنید.">Compare the sample $65 invoice with the financial dashboard showing $18 in net profit.</span></p>
 <a class="cta" href="../?project=inventory#contact"><span data-fa="درخواست نمایش برنامه">Request a demo</span> ↗</a>
-<p class="note" data-fa="نمونهٔ اولیه · تصاویر دمو با داده‌های ساختگی">Prototype · Demo screenshots with fictional data</p></div>
-<div class="gallery">
-<div class="screen"><div class="bar"><span dir="ltr">● ● ●</span><button class="zoom" data-fa="بزرگ‌نمایی ⤢">Enlarge ⤢</button></div>
+<p class="note" data-fa="نسخهٔ ۴٫۱٫۱ · نمونهٔ اولیه · تصاویر دمو با داده‌های ساختگی">Version 4.1.1 · Prototype · Demo screenshots with fictional data</p></div>
+<div class="gallery variants">
+<div class="switches">
+  <div role="group" aria-labelledby="shot-language">
+    <span id="shot-language" data-fa="زبان برنامه">App language</span>
+    <button data-shot="en" lang="en" aria-pressed="true">English</button>
+    <button data-shot="fa" lang="fa-AF" aria-pressed="false">فارسی</button>
+  </div>
+  <div role="group" aria-labelledby="shot-theme">
+    <span id="shot-theme" data-fa="ظاهر">Theme</span>
+    <button data-theme="light" data-fa="روشن" aria-pressed="true">Light</button>
+    <button data-theme="dark" data-fa="تاریک" aria-pressed="false">Dark</button>
+  </div>
+</div>
+<div class="screen"><div class="bar"><span class="position" dir="ltr"></span><button class="zoom" data-fa="بزرگ‌نمایی ⤢">Enlarge ⤢</button></div>
 <button class="preview" aria-haspopup="dialog"><img src="overview.webp" width="1280" height="770" alt="Inventory overview"></button></div>
 <div class="picker"></div>
 <div class="caption" aria-live="polite"><b dir="ltr"></b><div><h2></h2><p></p></div></div></div>
@@ -37,5 +49,5 @@
 <b dir="ltr">C# &nbsp; / &nbsp; Windows Forms &nbsp; / &nbsp; SQL Server</b></div></section>
 </main>
 <footer><a href="../#projects" data-fa="بازگشت به پروژه‌ها">All projects</a><a href="../?project=inventory#contact" data-fa="گفت‌وگو دربارهٔ پروژه ↗">Discuss a project ↗</a></footer>
-<dialog><div class="bar"><button id="prev" data-fa="قبلی">Previous</button><b></b><button id="next" data-fa="بعدی">Next</button><button id="close" autofocus data-fa="بستن ×">Close ×</button></div><div class="large"><img alt=""></div></dialog>
+<dialog aria-labelledby="slide-title"><div class="bar"><button id="prev" data-fa="قبلی">Previous</button><b id="slide-title" aria-live="polite"></b><button id="next" data-fa="بعدی">Next</button><button id="close" autofocus data-fa="بستن ×">Close ×</button></div><div class="viewer-tools"><button id="scale" aria-pressed="false" data-fa="بزرگ‌نمایی">Zoom in</button></div><div class="large" tabindex="0"><img alt=""></div><p class="viewer-note"></p></dialog>
 </body></html>
