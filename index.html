@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-JhbE/YHeEREwaco9g0O/gMML8AgR6EUOG+nnmt4Tqbo='; script-src 'self' https://www.googletagmanager.com 'sha256-k/BSEKn7Gs3LADVUwt2KZzdBewxVSWFQTu2rXSxfcQs='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-H5iY2uv18X6F1NgXyqAMkgMTQUx80A+7KuWPJ71AzxA='; script-src 'self' https://www.googletagmanager.com 'sha256-6OoLjSiR2gEKyKZuD0OfmsmcHDaoT6IKDVSLAOIML6o='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -430,6 +430,30 @@ main h2{font-size:clamp(42px,5vw,86px)}
  .motion .method li:nth-child(3){animation-delay:.24s!important}
  .motion .method li:nth-child(4){animation-delay:.36s!important}
 }
+/* Services share the existing section reveal and motion controls. */
+#services{display:grid;grid-template-columns:1fr 2fr;gap:6%;border-top:1px solid #ffffff26}
+#services h2{line-height:1.1;text-wrap:balance;margin-bottom:18px}
+[dir=rtl] #services h2{line-height:1.5;font-size:clamp(36px,3.7vw,58px)}
+#services p{margin:0;color:#e1cfc2}
+.service-list article{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:20px;padding-block:25px;border-bottom:1px solid #ffffff26}
+.service-list article:first-child{padding-top:0}
+.service-list h3{color:#fff5e8;margin:0 0 6px}
+.service-list svg{width:30px;height:30px;stroke:var(--purple);fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.service-list a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--purple);font-weight:700;align-self:center}
+.service-list a svg{width:17px;height:17px}
+[dir=rtl] .service-list a{font-weight:600}
+[dir=rtl] .service-list a svg{transform:scaleX(-1)}
+@media(max-width:991px){
+ #services{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:575px){
+ .service-list article{grid-template-columns:auto 1fr;gap:4px 14px;padding-block:18px}
+ .service-list a{grid-column:2;justify-self:start}
+ .service-list article>svg{width:24px;height:24px}
+}
+@media(max-width:400px){
+ #links:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+}
 </style>
 </head>
 <body>
@@ -439,7 +463,7 @@ main h2{font-size:clamp(42px,5vw,86px)}
     <a class="brand" dir="ltr" href="#home" aria-label="MA. Masoud Azam home">MA<span>.</span></a>
     <button class="btn btn-outline-dark" id="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
     <div id="links" class="nav"><a href="#home">Home</a>
-      <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
     <a class="btn btn-dark talk" href="#contact">Let's talk <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
     <div class="languages" role="group" dir="ltr" aria-label="Language / زبان"><button type="button" data-language="en" lang="en" aria-label="English" title="English">ENG</button><span aria-hidden="true">/</span><button type="button" data-language="fa-AF" lang="fa-AF" aria-label="فارسی" title="فارسی">PRS</button></div>
@@ -477,9 +501,43 @@ main h2{font-size:clamp(42px,5vw,86px)}
 <div class="col-lg-4"><article class="card h-100"><a class="cover demo-cover" href="inventory/" tabindex="-1" aria-label="Inventory PRO"><img src="inventory/overview.webp" loading="lazy" alt=""><svg viewBox="0 0 100 80"><path d="M50 5 84 22v36L50 75 16 58V22Z M16 22l34 18 34-18M50 40v35M33 14l34 17v13"/></svg></a><div class="card-body"><small>Prototype</small><h3><a href="inventory/">Inventory PRO ↗</a></h3><p>Manage inventory, purchases, sales and financial reports in one bilingual Windows app.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">Windows Forms</li><li dir="auto">SQL Server</li></ul><a class="direct" href="inventory/">View project ↗</a><details><summary>Project details<span class="visually-hidden"> for Inventory PRO</span></summary><p>Track low stock, receive purchases and issue invoices. The financial dashboard shows how sales, costs and expenses affect profit.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div>
 <div class="col-lg-4"><article class="card h-100"><div class="cover" aria-hidden="true"><svg viewBox="0 0 100 80"><rect x="9" y="9" width="82" height="62" rx="8"/><path d="M9 25h82M22 17h1m8 0h1M28 36l11 10-11 10m21 0h18"/></svg></div><div class="card-body"><small>Practical lab</small><h3>SSH Configuration Lab</h3><p>A Linux lab that simplifies remote connections with SSH aliases.</p><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">Linux</li><li dir="auto">Ubuntu Server</li><li dir="auto">SSH</li></ul><details><summary>Project details<span class="visually-hidden"> for SSH Configuration Lab</span></summary><p>I used a local SSH configuration file to map a short alias to a server and username, so I could reuse the connection settings.</p><a class="similar" href="#contact">Discuss a similar project</a></details></div></article></div></div>
   </section>
+  <section id="services" aria-labelledby="services-title">
+    <div>
+      <small>02 / Services</small>
+      <h2 id="services-title">How I can help</h2>
+      <p>Tell me what you want to make easier. Choose a service to start the conversation.</p>
+    </div>
+    <div class="service-list">
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 9h20M6 6.5h.1M9 6.5h.1M9 13l-2 2 2 2m6-4 2 2-2 2"/></svg>
+        <div><h3 id="service-web">Website development</h3><p>I build mobile-friendly websites where visitors can explore your services, see your work and get in touch.</p></div>
+        <a href="#contact" aria-labelledby="ask-web service-web"><span id="ask-web">Discuss</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM2 13h20M12 17v4M8 21h8"/></svg>
+        <div><h3 id="service-desktop">Desktop applications</h3><p>I build Windows apps for everyday tasks like entering orders, finding records and printing invoices.</p></div>
+        <a href="#contact" aria-labelledby="ask-desktop service-desktop"><span id="ask-desktop">Discuss</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>
+        <div><h3 id="service-database">Database design</h3><p>I organize customer, product and sales records so your team can find answers without searching through separate spreadsheets.</p></div>
+        <a href="#contact" aria-labelledby="ask-database service-database"><span id="ask-database">Discuss</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 14h7v7h-7zM14 6h4v4M6 14v4h4M15 3l-3 3 3 3M9 15l3 3-3 3"/></svg>
+        <div><h3 id="service-business">Business management systems</h3><p>I connect purchasing, sales and inventory so you can see what’s in stock and how much you earned after expenses.</p></div>
+        <a href="#contact" aria-labelledby="ask-business service-business"><span id="ask-business">Discuss</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-4M3 12h4v6H5a2 2 0 0 1-2-2zM21 12h-4v6h4M11 21h2"/></svg>
+        <div><h3 id="service-support">Technical support</h3><p>I investigate software errors, fix issues and show your team how to use the updated features.</p></div>
+        <a href="#contact" aria-labelledby="ask-support service-support"><span id="ask-support">Discuss</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </article>
+    </div>
+  </section>
   <section id="about">
     <div class="portrait">
-      <small>02 / About me</small>
+      <small>03 / About me</small>
       <h2>Behind every project is a problem worth solving.</h2>
       <img src="about.webp" width="960" height="960" loading="lazy" alt="">
     </div>
@@ -498,14 +556,14 @@ main h2{font-size:clamp(42px,5vw,86px)}
     <div class="method"><h3>How I work</h3><ol><li><b dir="ltr" aria-hidden="true">01</b><span>Understand</span></li><li><b dir="ltr" aria-hidden="true">02</b><span>Design</span></li><li><b dir="ltr" aria-hidden="true">03</b><span>Develop</span></li><li><b dir="ltr" aria-hidden="true">04</b><span>Test</span></li></ol></div>
   </section>
   <section id="skills">
-    <small>03 / Skills</small><h2>Tools I work with</h2>
+    <small>04 / Skills</small><h2>Tools I work with</h2>
     <div class="row g-4"><div class="col-sm-6 col-lg-3"><article><h3>Programming</h3><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">C#</li><li dir="auto">C++</li><li dir="auto">JavaScript</li></ul></article></div>
 <div class="col-sm-6 col-lg-3"><article><h3>Web development</h3><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">HTML</li><li dir="auto">CSS</li><li dir="auto">JavaScript</li></ul></article></div>
 <div class="col-sm-6 col-lg-3"><article><h3>Databases</h3><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">SQL Server</li><li dir="auto">Database design</li></ul></article></div>
 <div class="col-sm-6 col-lg-3"><article><h3>Tools &amp; platforms</h3><ul class="d-flex flex-wrap gap-2 list-unstyled"><li dir="auto">Visual Studio</li><li dir="auto">VS Code</li><li dir="auto">Linux</li><li dir="auto">VMware</li></ul></article></div></div>
   </section>
   <section id="contact" class="row gy-3">
-    <div><small>04 / Contact</small><h2>Have an idea? Let's talk.</h2>
+    <div><small>05 / Contact</small><h2>Have an idea? Let's talk.</h2>
       <p>You don’t need a complete plan. Just tell me what you have in mind.</p>
       <a class="accent" id="email" href="mailto:masoudazam4@gmail.com">masoudazam4@gmail.com</a>
       <p><a href="https://github.com/masoudazam" rel="noreferrer">GitHub <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></p>
@@ -527,6 +585,22 @@ main h2{font-size:clamp(42px,5vw,86px)}
 <script>'use strict';
 // Keep English text nodes as the source so switching never resets a form or a card.
 const persian = new Map([
+ ["Services", "خدمات"],
+ ["02 / Services", "۰۲ / خدمات"],
+ ["How I can help", "چطور می‌توانم کمک کنم؟"],
+ ["Tell me what you want to make easier. Choose a service to start the conversation.", "کدام کار را می‌خواهید آسان‌تر کنید؟ برای شروع گفت‌وگو، یکی از خدمات را انتخاب کنید."],
+ ["Discuss", "گفت‌وگو"],
+ ["Website development", "طراحی و توسعهٔ وب‌سایت"],
+ ["I build mobile-friendly websites where visitors can explore your services, see your work and get in touch.", "وب‌سایتی می‌سازم که بازدیدکنندگان در موبایل و کمپیوتر بتوانند خدمات و نمونه‌کارهای شما را ببینند و با شما تماس بگیرند."],
+ ["Desktop applications", "نرم‌افزارهای دسکتاپ"],
+ ["I build Windows apps for everyday tasks like entering orders, finding records and printing invoices.", "برای کارهای روزمره مثل ثبت سفارش، جست‌وجوی سوابق و چاپ فاکتور، نرم‌افزار ویندوز می‌سازم."],
+ ["Database design", "طراحی دیتابیس"],
+ ["I organize customer, product and sales records so your team can find answers without searching through separate spreadsheets.", "اطلاعات مشتریان، محصولات و فروش را در یک دیتابیس منظم می‌کنم تا تیم شما برای یافتن اطلاعات ناچار به جست‌وجو در چندین فایل اکسل نباشد."],
+ ["Business management systems", "سیستم‌های مدیریت کسب‌وکار"],
+ ["I connect purchasing, sales and inventory so you can see what’s in stock and how much you earned after expenses.", "خرید، فروش و موجودی را به هم وصل می‌کنم تا بدانید چه مقدار کالا دارید و پس از کسر مصارف چقدر سود کرده‌اید."],
+ ["Technical support", "پشتیبانی تخنیکی"],
+ ["I investigate software errors, fix issues and show your team how to use the updated features.", "مشکلات نرم‌افزار را بررسی و رفع می‌کنم و به تیم شما نشان می‌دهم که چگونه از امکانات تازه استفاده کند."],
+
  ['Skip to content','رفتن به محتوای اصلی'],['Home','خانه'],['Projects','پروژه‌ها'],['About','دربارهٔ من'],['Skills','مهارت‌ها'],['Contact','تماس'],
  ["Let's talk",'گفت‌وگو کنیم'],['Available for new projects','آمادهٔ همکاری در پروژه‌های جدید'],
  ['Hi, I’m Masoud Azam.','سلام، من مسعود اعظم هستم.'],
@@ -546,7 +620,7 @@ const persian = new Map([
  ['Practical lab','تمرین عملی'],['SSH Configuration Lab','تمرین تنظیمات SSH'],['for SSH Configuration Lab','تمرین تنظیمات SSH'],
  ['A Linux lab that simplifies remote connections with SSH aliases.','تمرینی در لینوکس برای ساده‌تر کردن اتصال از راه دور با نام‌های مستعار در SSH.'],
  ['I used a local SSH configuration file to map a short alias to a server and username, so I could reuse the connection settings.','در فایل تنظیمات SSH یک نام کوتاه برای آدرس سرور و نام کاربری تعیین کردم تا هر بار با همان نام به سرور وصل شوم.'],
- ['02 / About me','۰۲ / دربارهٔ من'],["Behind every project is a problem worth solving.", "پشت هر پروژه، مشکلی برای حل کردن وجود دارد."],
+ ['03 / About me','۰۳ / دربارهٔ من'],["Behind every project is a problem worth solving.", "پشت هر پروژه، مشکلی برای حل کردن وجود دارد."],
  ["I’m Masoud Azam, a software developer and computer science student at Aria University in Mazar-i-Sharif, Afghanistan.", "من مسعود اعظم، توسعه‌دهندهٔ نرم‌افزار و دانشجوی رشتهٔ کمپیوتر ساینس در دانشگاه آریا در مزارشریف، افغانستان هستم."],
  ["I enjoy bringing ideas to life through websites, software and database systems.", "دوست دارم ایده‌ها را با ساخت وب‌سایت، نرم‌افزار و سیستم‌های پایگاه داده به واقعیت تبدیل کنم."],
  ["What matters most to me is understanding the problem first and then finding a simple, practical way to solve it.", "برایم مهم است که ابتدا مشکل را به‌درستی بشناسم و سپس راه‌حلی ساده و کاربردی برای آن پیدا کنم."],
@@ -557,9 +631,9 @@ const persian = new Map([
  ["Understand", "شناخت نیازها"],
  ["Design", "طراحی"],
  ["Develop", "توسعه"],
- ["Test", "آزمایش"],['03 / Skills','۰۳ / مهارت‌ها'],['Tools I work with','ابزارهایی که با آن‌ها کار می‌کنم'],
+ ["Test", "آزمایش"],['04 / Skills','۰۴ / مهارت‌ها'],['Tools I work with','ابزارهایی که با آن‌ها کار می‌کنم'],
  ['Programming','برنامه‌نویسی'],['Web development','توسعهٔ وب'],['Databases','پایگاه‌های داده'],['Database design','طراحی پایگاه داده'],['Tools & platforms','ابزارها و پلتفرم‌ها'],
- ['04 / Contact','۰۴ / تماس'],["Have an idea? Let's talk.",'ایده‌ای دارید؟ بیایید صحبت کنیم.'],
+ ['05 / Contact','۰۵ / تماس'],["Have an idea? Let's talk.",'ایده‌ای دارید؟ بیایید صحبت کنیم.'],
  ['You don’t need a complete plan. Just tell me what you have in mind.','لازم نیست از قبل همه‌چیز را برنامه‌ریزی کرده باشید. کافی است برایم بگویید چه چیزی در ذهن دارید.'],
  ['Full name','نام و نام خانوادگی'],['Email address','آدرس ایمیل'],['Subject','موضوع'],['Message','پیام'],['Open email draft','باز کردن پیش‌نویس ایمیل'],
  ['Review and send the draft in your email app. You can also email me directly.','پیش‌نویس را در برنامهٔ ایمیل خود بررسی و ارسال کنید. می‌توانید مستقیماً هم به من ایمیل بفرستید.'],
@@ -613,8 +687,8 @@ function setupLanguages(){
     if(original)status.textContent=original[fa?1:0];
     for(const field of document.querySelectorAll('#contactForm .form-control')) field.setCustomValidity('');
     const subject=document.querySelector('[name=subject]');
-    if(subject.dataset.suggestion && subject.value===subject.dataset.suggestion)
-      suggest(subject,document.querySelectorAll('.flip-card')[Number(subject.dataset.card)]);
+    if(suggestionSource && subject.value===subject.dataset.suggestion)
+      suggest(subject,suggestionSource);
   }
   for(const control of controls)control.onclick=()=>{
     apply(control.dataset.language);
@@ -624,8 +698,9 @@ function setupLanguages(){
   try{preferred=localStorage.getItem('ma-portfolio-lang')}catch{}
   apply(preferred==='fa-AF'?'fa-AF':'en');
 }
+let suggestionSource = null;
 function suggest(subject,card){
-  subject.dataset.card=[...document.querySelectorAll('.flip-card')].indexOf(card);
+  suggestionSource=card;
   subject.value=(isFa()?'درخواست پروژه: ':'Project inquiry: ')+card.querySelector('h3').textContent.replace(' ↗','');
   subject.dataset.suggestion=subject.value;
 }
@@ -782,7 +857,7 @@ function setupMotion() {
         reveal.unobserve(entry.target);
       }
     }, {threshold: .12});
-    document.querySelectorAll('main h2, .ink-line, .cover, #skills article, .autograph, .method ol').forEach(el=>reveal.observe(el));
+    document.querySelectorAll('main h2, .ink-line, .cover, #services article, #skills article, .autograph, .method ol').forEach(el=>reveal.observe(el));
   }
 
   function setMotion(on) {
@@ -795,8 +870,9 @@ function setupMotion() {
   preference.addEventListener('change',()=>setMotion(!preference.matches));
   setMotion(!preference.matches);
   const form = document.querySelector('#contactForm');
-  for (const card of document.querySelectorAll('.flip-card')) {
-    card.querySelector('.similar').addEventListener('click',()=>{
+  for (const link of document.querySelectorAll('.flip-card .similar, #services a')) {
+    link.addEventListener('click',()=>{
+      const card = link.closest('article');
       const subject = form.elements.namedItem('subject');
       if (!subject.value.trim() || subject.value === subject.dataset.suggestion) {
         suggest(subject,card);
