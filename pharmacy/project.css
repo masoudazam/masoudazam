@@ -106,3 +106,39 @@ dialog .bar{gap:6px;height:50px;font-size:12px}
 [dir=rtl] .caption h2{font-weight:700;line-height:1.6}
 [dir=rtl] .intro .step{line-height:1.95}
 [dir=rtl] footer{font-weight:400;line-height:1.8}
+
+/* Screenshot viewer */
+.bar .position{font-size:14px;font-variant-numeric:tabular-nums}
+.switches button{min-height:40px}
+.switches button:lang(fa-AF){font-family:Estedad,sans-serif}
+.switches button:disabled{cursor:default;opacity:.72}
+.variants .picker img{object-fit:contain;background:#162734}
+dialog[open]{display:flex;flex-direction:column;width:98vw;height:96dvh;overflow:hidden}
+dialog .bar{flex:none;min-height:46px;height:auto}
+.viewer-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#faf5ec;color:#24241e;padding:8px 12px;border-radius:10px}
+.viewer-tools .switches{flex:1;margin:0;gap:6px}
+#scale{color:#80391b;font-size:14px;min-height:40px}
+dialog .large{margin-top:10px;min-height:0;flex:1}
+dialog .large img{height:100%;min-width:0;object-fit:contain}
+dialog .large.magnified img{min-width:1280px;width:150%;height:auto}
+@media(max-width:600px){
+ .viewer-tools{position:relative;padding:6px 8px}
+ .viewer-tools .switches{flex-basis:100%}
+ .viewer-tools .switches div{width:auto}
+ .viewer-tools .switches span{display:none}
+ .viewer-tools button{padding:4px 9px}
+ #scale{position:absolute;inset-inline-end:4px;top:6px}
+ .viewer-tools .switches{padding-inline-end:90px}
+ dialog .bar b{line-height:1.35;text-align:center}
+ dialog .bar button{flex:none}
+}
+@media(max-height:450px){.viewer-tools .switches span{display:none}.viewer-tools{padding-block:2px}}
+.viewer-note{margin:6px auto;font-size:14px;text-align:center;max-width:75ch}
+dialog .picker{display:none}
+@media(max-width:700px) and (min-height:600px){
+ dialog .picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px auto;width:min(100%,360px)}
+ dialog .picker img{height:clamp(42px,8dvh,72px);object-fit:contain}
+ dialog .picker button[aria-pressed=true]{border-color:#ffc191}
+ dialog:has(.magnified) :is(.viewer-note,.picker){display:none}
+}
+@media(max-height:550px){.viewer-note{display:none}}

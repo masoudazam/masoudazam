@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-JhbE/YHeEREwaco9g0O/gMML8AgR6EUOG+nnmt4Tqbo='; script-src 'self' https://www.googletagmanager.com 'sha256-T8U3gyn8Hxb58WYlKqzNb6SyLovv5FnDkyf0NFGDr28='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-JhbE/YHeEREwaco9g0O/gMML8AgR6EUOG+nnmt4Tqbo='; script-src 'self' https://www.googletagmanager.com 'sha256-k/BSEKn7Gs3LADVUwt2KZzdBewxVSWFQTu2rXSxfcQs='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -594,6 +594,10 @@ function setupLanguages(){
     const fa=lang==='fa-AF';
     document.querySelector('.dismiss').setAttribute('aria-label',fa?'بستن':'Close');
     root.lang=lang;root.dir=fa?'rtl':'ltr';
+    for(const img of document.querySelectorAll('.featured img,.demo-cover img')){
+      const project=img.closest('a').getAttribute('href');
+      img.src=project+(fa?'fa-light-':'')+'overview.webp';
+    }
     document.title=fa?'مسعود اعظم | نمونه‌کارهای توسعهٔ نرم‌افزار':title;
     meta.content=fa?'مسعود اعظم، دانشجوی کمپیوتر ساینس در دانشگاه آریا. نمونه‌کارهای من در برنامه‌نویسی، پایگاه داده و توسعهٔ وب.':description;
     for(const [node,en,prs] of pairs)node.data=fa?prs:en;

@@ -1,69 +1,113 @@
-const q=s=>document.querySelector(s),dialog=q('dialog');
-let current=0,fa=false;
-const switches=q('.switches');
-let shotLang='en',theme='light';
-function photo(name){
- const prefix=switches && (shotLang!=='en'||theme!=='light') ? shotLang+'-'+theme+'-' : '';
- return prefix+name+'.webp';
+const q = selector => document.querySelector(selector);
+const dialog = q('dialog'), switches = q('.switches'), gallery = q('.gallery');
+const labels = [...document.querySelectorAll('[data-fa]')].map(el => [el, el.textContent]);
+const langs = document.querySelectorAll('.langs button');
+const scale = q('#scale'), pane = q('.large');
+let current = 0, fa = false, shotLang = 'en', theme = 'light';
+
+// The Windows sign-in screen and printed invoice each have a single appearance.
+function fixed(name) {
+  return projectName === 'Inventory PRO' && ['login','invoice'].includes(name);
 }
-function updateVariants(){
- if(!switches)return;
- for(const btn of switches.querySelectorAll('button')){
-  btn.setAttribute('aria-pressed',btn.dataset.shot===shotLang || btn.dataset.theme===theme);
- }
- thumbnails.forEach((btn,i)=>btn.firstChild.src=photo(slides[i][0]));
+function photo(name) {
+  if (fixed(name)) return (name === 'invoice' && shotLang === 'en' ? '' : shotLang+'-')+name+'.webp';
+  return (shotLang === 'en' && theme === 'light' ? '' : shotLang+'-'+theme+'-')+name+'.webp';
 }
-if(switches) switches.addEventListener('click',event=>{
- const btn=event.target.closest('button');
- if(!btn)return;
- shotLang=btn.dataset.shot||shotLang;
- theme=btn.dataset.theme||theme;
- updateVariants();
- show(current);
+const thumbs = slides.map(([name],i) => {
+  const button = document.createElement('button'), img = new Image();
+  img.alt = '';
+  button.append(img);
+  button.onclick = () => show(i);
+  q('.picker').append(button);
+  return button;
 });
-const thumbnails=slides.map(([name],i)=>{
- const btn=document.createElement('button'),img=new Image();
- img.alt='';btn.append(img);q('.picker').append(btn);
- btn.onclick=()=>show(i);return btn;
-});
-function show(index){
- current=(index+slides.length)%slides.length;
- const s=slides[current],title=s[fa?2:1];
- thumbnails.forEach((btn,i)=>{
-  btn.setAttribute('aria-label',slides[i][fa?2:1]);
-  btn.setAttribute('aria-pressed',i===current);
- });
- for(const img of [q('.preview img'),q('dialog img')]){img.src=photo(s[0]);img.alt=title+(switches?' · '+shotLang+' · '+theme:'')}
- q('.caption b').textContent='0'+(current+1)+' / '+String(slides.length).padStart(2,'0');
- q('dialog b').textContent=q('.caption h2').textContent=title;
- q('.caption p').textContent=s[fa?4:3];
- q('.large').scrollLeft=0;
+
+function zoom(enabled) {
+  pane.classList.toggle('magnified', enabled);
+  scale.setAttribute('aria-pressed', enabled);
+  scale.textContent = enabled ? (fa?'نمای کامل':'Fit') : (fa?'بزرگ‌نمایی':'Zoom in');
+  pane.scrollTo(0,0);
 }
-const labels=[...document.querySelectorAll('[data-fa]')].map(el=>[el,el.textContent]);
-const langs=document.querySelectorAll('.langs button');
-function apply(lang){
- fa=lang==='fa-AF';
- shotLang=fa?'fa':'en';
- if(switches)updateVariants();
- else thumbnails.forEach((btn,i)=>btn.firstChild.src=photo(slides[i][0]));
- document.documentElement.lang=lang;document.documentElement.dir=fa?'rtl':'ltr';
- labels.forEach(([el,en])=>el.textContent=fa?el.dataset.fa:en);
- langs.forEach(el=>el.setAttribute('aria-pressed',el.lang===lang));
- document.title=projectName+(fa?" · مسعود اعظم":" · Masoud Azam");
- show(current);
+
+function show(index) {
+  current = (index + slides.length) % slides.length;
+  const slide = slides[current], name = slide[0], title = slide[fa?2:1];
+  const appearance = fixed(name) ? (name === 'login' ? 'dark' : 'light') : theme;
+  for (const btn of switches.querySelectorAll('button')) {
+    btn.disabled = !!btn.dataset.theme && fixed(name);
+    btn.setAttribute('aria-pressed', btn.dataset.shot === shotLang || btn.dataset.theme === appearance);
+  }
+  thumbs.forEach((btn,i) => {
+    const src = 'thumb/'+photo(slides[i][0]);
+    if (btn.firstChild.getAttribute('src') !== src) btn.firstChild.src = src;
+    btn.setAttribute('aria-label',slides[i][fa?2:1]);
+    btn.setAttribute('aria-pressed',i === current);
+  });
+  const mode = fa ? (appearance === 'dark'?'تاریک':'روشن') : appearance;
+  for (const img of [q('.preview img'),q('dialog img')]) {
+    if (img.getAttribute('src') !== photo(name)) img.src = photo(name);
+    img.alt = [title, shotLang === 'fa' ? (fa?'فارسی':'Persian') : (fa?'انگلیسی':'English'), mode].join(' · ');
+  }
+  q('.position').textContent = q('.caption b').textContent = (current+1)+' / '+slides.length;
+  q('#slide-title').textContent = q('.caption h2').textContent = title;
+  q('.caption p').textContent = slide[fa?4:3];
+  q('.viewer-note').textContent = slide[fa?4:3];
+  zoom(false);
 }
-langs.forEach(el=>el.onclick=()=>{apply(el.lang);try{localStorage.setItem('ma-portfolio-lang',el.lang)}catch{}});
-let lang;try{lang=localStorage.getItem('ma-portfolio-lang')}catch{}
-apply(lang==='fa-AF'?lang:'en');
-function expand(){dialog.showModal()}
-q('.preview').onclick=q('.zoom').onclick=expand;
-q('#close').onclick=()=>dialog.close();
-q('#prev').onclick=()=>show(current-1);
-q('#next').onclick=()=>show(current+1);
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-document.querySelectorAll('[data-index]').forEach(btn=>btn.onclick=()=>{show(+btn.dataset.index);expand()});
-document.addEventListener('keydown',e=>{
- if(!['ArrowLeft','ArrowRight'].includes(e.key)||(!dialog.open&&!e.target.closest('.gallery')))return;
- e.preventDefault();show(current+((e.key==='ArrowRight')!==fa?1:-1));
- if(!dialog.open)thumbnails[current].focus();
+
+switches.onclick = event => {
+  const btn = event.target.closest('button');
+  if (!btn || btn.disabled) return;
+  shotLang = btn.dataset.shot || shotLang;
+  theme = btn.dataset.theme || theme;
+  show(current);
+};
+function apply(lang) {
+  fa = lang === 'fa-AF';
+  shotLang = fa ? 'fa' : 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = fa ? 'rtl' : 'ltr';
+  labels.forEach(([el,en]) => el.textContent = fa ? el.dataset.fa : en);
+  langs.forEach(el => el.setAttribute('aria-pressed',el.lang === lang));
+  document.title = projectName + (fa?' · مسعود اعظم':' · Masoud Azam');
+  show(current);
+}
+langs.forEach(el => el.onclick = () => {
+  apply(el.lang);
+  try {localStorage.setItem('ma-portfolio-lang',el.lang)} catch {}
 });
+let lang;
+try {lang = localStorage.getItem('ma-portfolio-lang')} catch {}
+apply(lang === 'fa-AF' ? lang : 'en');
+
+// Move the same controls into the viewer so selections stay in sync.
+function expand() {
+  q('.viewer-tools').prepend(switches);
+  if (matchMedia('(max-width:700px) and (min-height:600px)').matches) dialog.append(q('.picker'));
+  zoom(false);
+  dialog.showModal();
+}
+dialog.onclose = () => {
+  gallery.prepend(switches);
+  q('.caption').before(q('.picker'));
+};
+q('.preview').onclick = q('.zoom').onclick = expand;
+scale.onclick = () => zoom(!pane.classList.contains('magnified'));
+q('#close').onclick = () => dialog.close();
+q('#prev').onclick = () => show(current-1);
+q('#next').onclick = () => show(current+1);
+dialog.onclick = e => {if (e.target === dialog) dialog.close()};
+document.querySelectorAll('[data-index]').forEach(btn => btn.onclick = () => {show(+btn.dataset.index);expand()});
+document.addEventListener('keydown',e => {
+  if (!['ArrowLeft','ArrowRight'].includes(e.key) || (!dialog.open && !gallery.contains(e.target))) return;
+  if (dialog.open && pane.classList.contains('magnified') && e.target === pane) return;
+  e.preventDefault();
+  show(current+((e.key === 'ArrowRight') !== fa ? 1 : -1));
+  if (!dialog.open || e.target.closest('.picker')) thumbs[current].focus();
+});
+for (const img of document.querySelectorAll('.preview img,dialog img')) {
+  img.onload = () => {
+    if (img.offsetWidth && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      img.animate([{opacity:.55},{opacity:1}],{duration:190,easing:'ease-out'});
+  };
+}
