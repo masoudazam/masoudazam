@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-H5iY2uv18X6F1NgXyqAMkgMTQUx80A+7KuWPJ71AzxA='; script-src 'self' https://www.googletagmanager.com 'sha256-6OoLjSiR2gEKyKZuD0OfmsmcHDaoT6IKDVSLAOIML6o='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+bgTXUgvXuRWWmlyd8dSgCRGnPI2Wjs3D0p4X/GJEsI='; script-src 'self' https://www.googletagmanager.com 'sha256-blsdylFw7sQ1ID3naxHp4bTs+jA9JKqVC1FGiLAUdTs='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -454,6 +454,15 @@ main h2{font-size:clamp(42px,5vw,86px)}
 @media(max-width:400px){
  #links:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 }
+/* Inquiry fields use the same surface, focus ring and type as the contact form. */
+.inquiry-pair{display:grid;gap:0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#contactForm label{min-width:0}
+#contactForm select{appearance:auto;cursor:pointer}
+#contactForm option{background:#241b19;color:#fff5e8}
+#contactForm .hint{display:block;font-size:.88rem;font-weight:400;color:#ffdfc3}
+#contactForm .form-control{scroll-margin-block:95px}
+#contactForm .copy-draft{margin-top:16px}
+@media(max-width:575px){.inquiry-pair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -570,12 +579,45 @@ main h2{font-size:clamp(42px,5vw,86px)}
     </div>
     <form hidden id="contactForm">
       <p class="draft-note">This form opens a draft in your email app. Only you can send it.</p>
+      <div class="inquiry-pair">
       <label>Full name<input class="form-control" dir="auto" name="sender" required maxlength="80" autocomplete="name"></label>
       <label>Email address<input class="form-control" dir="ltr" name="reply" required type="email" maxlength="150" autocomplete="email"></label>
+      </div>
+      <label>Project type
+        <select class="form-control" name="projectType" required>
+          <option value="">Choose a project type</option>
+          <option value="web">Website development</option>
+          <option value="desktop">Desktop applications</option>
+          <option value="database">Database design</option>
+          <option value="business">Business management systems</option>
+          <option value="support">Technical support</option>
+          <option value="demo">Product demo</option>
+          <option value="other">Other or not sure yet</option>
+        </select>
+      </label>
+      <div class="inquiry-pair">
+        <label>Budget (optional)<input class="form-control" name="budget" dir="auto" maxlength="60" aria-describedby="budgetHint">
+          <span class="hint" id="budgetHint">Include the currency, e.g. 30,000 AFN.</span>
+        </label>
+        <label>Preferred timeline
+          <select class="form-control" name="timeline">
+            <option value="flexible">Flexible</option>
+            <option value="urgent">As soon as possible</option>
+            <option value="month">Within a month</option>
+            <option value="quarter">In 1–3 months</option>
+            <option value="later">In 3+ months</option>
+          </select>
+        </label>
+      </div>
       <label>Subject<input class="form-control" dir="auto" name="subject" required maxlength="120"></label>
-      <label>Message<textarea class="form-control" dir="auto" name="message" required rows="5" maxlength="1500"></textarea></label>
+      <label>Project requirements
+        <span class="hint" id="requirementsHint">What should it do, who will use it, and what matters most?</span>
+        <textarea aria-describedby="requirementsHint" class="form-control" dir="auto" name="message" required rows="5" maxlength="1500"></textarea></label>
       <button class="btn btn-primary">Open email draft <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
       <p role="status">Review and send the draft in your email app. You can also email me directly.</p>
+      <label class="copy-draft" hidden>Copy this draft into your email app
+        <textarea class="form-control" readonly rows="7" dir="auto"></textarea>
+      </label>
     </form>
   </section>
 </main>
@@ -635,7 +677,18 @@ const persian = new Map([
  ['Programming','برنامه‌نویسی'],['Web development','توسعهٔ وب'],['Databases','پایگاه‌های داده'],['Database design','طراحی پایگاه داده'],['Tools & platforms','ابزارها و پلتفرم‌ها'],
  ['05 / Contact','۰۵ / تماس'],["Have an idea? Let's talk.",'ایده‌ای دارید؟ بیایید صحبت کنیم.'],
  ['You don’t need a complete plan. Just tell me what you have in mind.','لازم نیست از قبل همه‌چیز را برنامه‌ریزی کرده باشید. کافی است برایم بگویید چه چیزی در ذهن دارید.'],
- ['Full name','نام و نام خانوادگی'],['Email address','آدرس ایمیل'],['Subject','موضوع'],['Message','پیام'],['Open email draft','باز کردن پیش‌نویس ایمیل'],
+ ['Full name','نام و نام خانوادگی'],['Email address','آدرس ایمیل'],['Subject','موضوع'],['Project requirements','نیازمندی‌های پروژه'],
+ ['Project type','نوع پروژه'],['Choose a project type','نوع پروژه را انتخاب کنید'],
+ ['Product demo','نمایش برنامه'],['Other or not sure yet','سایر موارد یا هنوز مطمئن نیستم'],
+ ['Budget (optional)','بودجه (اختیاری)'],['Budget','بودجه'],
+ ['Include the currency, e.g. 30,000 AFN.','واحد پول را هم بنویسید، مثلاً ۳۰٬۰۰۰ افغانی.'],
+ ['Preferred timeline','زمان دلخواه برای تحویل'],['Flexible','قابل توافق'],
+ ['As soon as possible','هرچه زودتر'],['Within a month','تا یک ماه دیگر'],
+ ['In 1–3 months','یک تا سه ماه دیگر'],['In 3+ months','سه ماه دیگر یا دیرتر'],
+ ['What should it do, who will use it, and what matters most?','چه کاری باید انجام دهد؟ چه کسانی از آن استفاده می‌کنند و چه چیزی برایتان مهم‌تر است؟'],
+ ['Copy this draft into your email app','این پیش‌نویس را در برنامهٔ ایمیل خود کپی کنید'],
+ ['Enter a valid email address.','آدرس ایمیل معتبر وارد کنید.'],
+ ['Complete this field.','این بخش را تکمیل کنید.'],['Open email draft','باز کردن پیش‌نویس ایمیل'],
  ['Review and send the draft in your email app. You can also email me directly.','پیش‌نویس را در برنامهٔ ایمیل خود بررسی و ارسال کنید. می‌توانید مستقیماً هم به من ایمیل بفرستید.'],
  ['This draft is too long for some email apps. Shorten it or copy your message into an email.','متن برای برخی برنامه‌های ایمیل بیش از حد طولانی است. آن را کوتاه کنید یا در یک ایمیل کپی کنید.'],
  ['Send the draft in your email app. If nothing opens, copy your message and use the address shown here.','پیام را در برنامهٔ ایمیل خود بفرستید. اگر برنامه باز نشد، متن را کپی کنید و به آدرس بالا بفرستید.'],
@@ -683,6 +736,8 @@ function setupLanguages(){
     motion.title=motionLabel(root.classList.contains('motion'));
     motion.setAttribute('aria-label',motion.title);
     const status=document.querySelector('#contactForm [role=status]');
+    const form = document.querySelector('#contactForm');
+    if (!form.querySelector('.copy-draft').hidden) resetDraft(form);
     const original=[...persian].find(([en,prs])=>[en,prs].includes(status.textContent));
     if(original)status.textContent=original[fa?1:0];
     for(const field of document.querySelectorAll('#contactForm .form-control')) field.setCustomValidity('');
@@ -701,8 +756,9 @@ function setupLanguages(){
 let suggestionSource = null;
 function suggest(subject,card){
   suggestionSource=card;
-  subject.value=(isFa()?'درخواست پروژه: ':'Project inquiry: ')+card.querySelector('h3').textContent.replace(' ↗','');
+  subject.value=(isFa()?'درخواست پروژه: ':'Project inquiry: ')+card.querySelector('h3,option:checked').textContent.replace(' ↗','');
   subject.dataset.suggestion=subject.value;
+  subject.setCustomValidity('');
 }
 // Enhance native details only when scripting is available.
 function setupCards(){
@@ -761,10 +817,15 @@ setupCards();
 setupLanguages();
 
 
-// Keep the address fixed. Only the two encoded values come from the visitor.
-function composeDraft(address, {sender, reply, subject, message}) {
-  const body = [message, '', sender, reply].join('\r\n').replace(/\r?\n/g, '\r\n');
-  return address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+// Encode the two mailto values separately. Never put visitor input in the address.
+function composeDraft(address, {sender, reply, subject, message, projectType, budget, timeline}) {
+  const lines = [localText('Project type')+': '+projectType];
+  if (budget) lines.push(localText('Budget')+': '+budget);
+  lines.push(localText('Preferred timeline')+': '+timeline, '',
+    localText('Project requirements')+':', message, '', sender, reply);
+  const body = lines.join('\n').replace(/\r?\n/g, '\r\n');
+  const url = address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  return {url, body};
 }
 
 function setupNavigation(button, links, mobile) {
@@ -788,24 +849,56 @@ function setupNavigation(button, links, mobile) {
   update(false);
 }
 
+function resetDraft(form) {
+  form.querySelector('.copy-draft').hidden = true;
+  form.querySelector('.copy-draft textarea').value = '';
+  form.querySelector('[role=status]').textContent = localText('Review and send the draft in your email app. You can also email me directly.');
+}
+
 function setupContact(form, address, openDraft) {
   const status = form.querySelector('[role=status]');
-  form.addEventListener('input', event => event.target.setCustomValidity(''));
+  const {projectType, subject} = form.elements;
+  form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    resetDraft(form);
+  });
+  form.addEventListener('invalid', event => {
+    const field = event.target;
+    if (field.validity.customError) return;
+    field.setCustomValidity(localText(field.validity.typeMismatch ? 'Enter a valid email address.' :
+      field === projectType ? 'Choose a project type' : 'Complete this field.'));
+  }, true);
+  projectType.addEventListener('change', () => {
+    if (subject.value.trim() && subject.value !== subject.dataset.suggestion) return;
+    if (projectType.value) suggest(subject,projectType);
+    else {
+      suggestionSource = null;
+      subject.value = '';
+      delete subject.dataset.suggestion;
+    }
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(form));
     for (const key of Object.keys(fields)) {
-      fields[key] = fields[key].replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'').trim();
-      if (!fields[key]) {
-        const field = form.elements.namedItem(key);
-        field.setCustomValidity(isFa()?'لطفاً متن وارد کنید. تنها فاصله کافی نیست.':'Please enter more than spaces.');
+      const field = form.elements.namedItem(key);
+      const value = field instanceof HTMLSelectElement ? field.selectedOptions[0].textContent : fields[key];
+      fields[key] = value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'').trim();
+      if (field.required && !fields[key]) {
+        field.setCustomValidity(localText('Complete this field.'));
         field.reportValidity();
         return;
       }
     }
-    const url = composeDraft(address, fields);
+    const {url, body} = composeDraft(address, fields);
     if (url.length > 1900) {
       status.textContent = localText('This draft is too long for some email apps. Shorten it or copy your message into an email.');
+      const copy = form.querySelector('.copy-draft');
+      copy.hidden = false;
+      const text = copy.querySelector('textarea');
+      text.value = localText('Subject')+': '+fields.subject+'\n\n'+body;
+      text.focus();
+      text.select();
       return;
     }
     status.textContent = localText('Send the draft in your email app. If nothing opens, copy your message and use the address shown here.');
@@ -873,7 +966,11 @@ function setupMotion() {
   for (const link of document.querySelectorAll('.flip-card .similar, #services a')) {
     link.addEventListener('click',()=>{
       const card = link.closest('article');
-      const subject = form.elements.namedItem('subject');
+      resetDraft(form);
+      const {subject, projectType} = form.elements;
+      const service = card.querySelector('h3').id.replace('service-','');
+      projectType.value = service || (card.querySelector('.demo-cover') ? 'business' : 'support');
+      projectType.setCustomValidity('');
       if (!subject.value.trim() || subject.value === subject.dataset.suggestion) {
         suggest(subject,card);
         subject.setCustomValidity('');
@@ -886,6 +983,7 @@ setupMotion();
 const inquiry=new URLSearchParams(location.search).get('project');
 if(['pharmacy','inventory'].includes(inquiry)){
   const subject=document.querySelector('[name=subject]');
+  subject.form.elements.projectType.value = 'demo';
   if(!subject.value)suggest(subject,document.querySelector('#projects a[href="'+inquiry+'/"]').closest('.flip-card'));
 }
 </script>
