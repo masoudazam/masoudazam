@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+bgTXUgvXuRWWmlyd8dSgCRGnPI2Wjs3D0p4X/GJEsI='; script-src 'self' https://www.googletagmanager.com 'sha256-blsdylFw7sQ1ID3naxHp4bTs+jA9JKqVC1FGiLAUdTs='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-xpwuQerKFHSt4xABv05Jcr3dKIGpACYK5h1HKBRmpuM='; script-src 'self' https://www.googletagmanager.com 'sha256-b0/6513+9RGLF0l8qxq5HygMIlHlSv1UCXKA/kUITP8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -126,9 +126,6 @@ li{background:#2b2b35;color:#dedee8}
 .motion :is(.card,.cover svg,.btn,#links a:after,header){transition:transform .32s cubic-bezier(.2,.7,.2,1),background-color .25s,border-color .25s,box-shadow .25s}
 .motion details[open] p{animation:appear .35s ease-out}
 @keyframes appear{from{opacity:.2;transform:translateY(12px)}}
-@media(hover:hover){
-  .motion .btn:hover{transform:translateY(-3px)}
-}
 @media(max-width:991px){
   #links{gap:14px}
 }
@@ -338,7 +335,7 @@ main h2{font-size:clamp(42px,5vw,86px)}
  .motion #skills .row>div:nth-child(3) article{animation-delay:.16s}
  .motion #skills .row>div:nth-child(4) article{animation-delay:.24s}
  .motion :is(.btn,.accent) svg{transition:translate .26s ease-out}
- .motion :is(.btn,.accent):is(:hover,:focus-visible) svg{translate:3px -3px}
+
  .motion :focus-within:is(#home .d-flex,article.entered){animation:none}
  @supports(animation-timeline:scroll()){
   .motion header:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:#ffbd82;transform-origin:left;animation:reading linear both;animation-timeline:scroll(root block)}
@@ -463,6 +460,41 @@ main h2{font-size:clamp(42px,5vw,86px)}
 #contactForm .form-control{scroll-margin-block:95px}
 #contactForm .copy-draft{margin-top:16px}
 @media(max-width:575px){.inquiry-pair{grid-template-columns:1fr}}
+/* Keep the controls still for touch, keyboard navigation and paused motion. */
+#links a:is(:hover,:focus-visible){text-decoration:none}
+#links a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#links a:after{transform-origin:left}
+[dir=rtl] #links a:after{transform-origin:right}
+.service-list article:focus-within{border-color:var(--purple)}
+@media(prefers-reduced-motion:no-preference){
+ .motion{--arrow-x:3px}
+ .motion[dir=rtl]{--arrow-x:-3px}
+ .motion :is(.featured,.direct,.gallery-link,.languages button,.service-list article,.form-control){
+   transition:background-color .22s,border-color .22s,color .22s,box-shadow .22s
+ }
+ .motion .form-control:focus{border-color:#ffbf90;box-shadow:0 0 0 6px #ffbf9012}
+ .motion :is(.service-list svg,.featured img,.demo-cover img,.turn svg){
+   transition:transform .38s cubic-bezier(.2,.75,.25,1),translate .24s ease-out
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .motion .magnetic{
+   translate:var(--pull,0px 0px);
+   transition:translate .32s cubic-bezier(.2,.8,.25,1),background-color .22s,border-color .22s,box-shadow .22s
+ }
+ .motion .magnetic:hover:not(:focus-visible){
+   transition-duration:.14s,.22s,.22s,.22s;
+   box-shadow:0 6px 20px #2e100e30
+ }
+ .motion .magnetic:is(:active,:focus-visible){translate:none;box-shadow:none}
+ .motion :is(.btn,.accent,.service-list a):hover svg{translate:var(--arrow-x) -3px}
+ .motion .featured:hover img{transform:scale(1.045)}
+ .motion .demo-cover img{transform-origin:bottom}
+ .motion .demo-cover:hover img{transform:scale(1.035)}
+ .motion .turn:hover svg{transform:rotate(-22deg)}
+ .motion .service-list article:hover{border-color:#ffd6b294}
+ .motion .service-list article:hover>svg{translate:0 -3px}
+}
 </style>
 </head>
 <body>
@@ -912,6 +944,42 @@ setupContact(document.querySelector('#contactForm'), document.querySelector('#em
 setupNavigation(document.querySelector('#menu'), document.querySelector('#links'),
   window.matchMedia('(max-width: 760px)'));
 
+// One update per pointer frame, only while a primary action is hovered.
+function setupMagnets() {
+  const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0, active = null, x = 0, y = 0;
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (active) active.style.removeProperty('--pull');
+    active = null;
+  }
+  for (const button of document.querySelectorAll('header .talk, #home .d-flex > a.btn, #contactForm .btn-primary')) {
+    button.classList.add('magnetic');
+    button.addEventListener('pointermove', event => {
+      if (!fine.matches || event.pointerType !== 'mouse' || event.buttons ||
+          !document.documentElement.classList.contains('motion') || button.matches(':focus-visible')) return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      active = button;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = button.getBoundingClientRect();
+        const dx = ((x - rect.left) / rect.width - .5) * 8;
+        const dy = ((y - rect.top) / rect.height - .5) * 5;
+        button.style.setProperty('--pull', dx.toFixed(1)+'px '+dy.toFixed(1)+'px');
+      });
+    });
+    for (const type of ['pointerleave','pointercancel','pointerdown','focus'])
+      button.addEventListener(type, reset);
+  }
+  fine.addEventListener('change', reset);
+  window.addEventListener('blur', reset);
+  window.addEventListener('scroll', () => { if (active) reset(); }, {passive:true});
+  return reset;
+}
+
 // Animation state is shared by the studio, card effects and page transitions.
 function setupMotion() {
   const toggle = document.querySelector('#motion');
@@ -953,7 +1021,9 @@ function setupMotion() {
     document.querySelectorAll('main h2, .ink-line, .cover, #services article, #skills article, .autograph, .method ol').forEach(el=>reveal.observe(el));
   }
 
+  const resetMagnets = setupMagnets();
   function setMotion(on) {
+    resetMagnets();
     document.documentElement.classList.toggle('motion', on);
     toggle.title = motionLabel(on);
     toggle.setAttribute('aria-label',toggle.title);
