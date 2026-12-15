@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-0TBP2HBsH9FEMEXMth50WYgylbl+SMrcHV1lcI1rxEc='; script-src 'self' https://www.googletagmanager.com 'sha256-b0/6513+9RGLF0l8qxq5HygMIlHlSv1UCXKA/kUITP8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-gym6wadC0ycNlRrd87FOZAIOxNXsa5lrGX2k1D12kaw='; script-src 'self' https://www.googletagmanager.com 'sha256-b0/6513+9RGLF0l8qxq5HygMIlHlSv1UCXKA/kUITP8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -296,8 +296,8 @@ html[dir=ltr] :is(h1,main h2,.brand){font-family:Georgia,'Times New Roman',serif
 #home .available{background:none;border:none;padding:0;color:#fff2e4}
 #home .btn-outline-dark{border-color:#ffffff87}
 main h2{font-size:clamp(42px,5vw,86px)}
-#about,#skills{background:#faf5ec;box-shadow:0 0 0 100vmax #faf5ec;clip-path:inset(0 -100vmax);color:#2d211c;border:0;--purple:#90391c}
-#about p,#skills li,#skills h3,#about h2,#skills h2{color:#40312b}
+#skills{background:#faf5ec;box-shadow:0 0 0 100vmax #faf5ec;clip-path:inset(0 -100vmax);color:#2d211c;border:0;--purple:#90391c}
+#skills li,#skills h3,#skills h2{color:#40312b}
 #skills{border-top:1px solid #dfd3c4}
 #skills article{background:none;box-shadow:none;border:none;border-radius:0;padding:0;backdrop-filter:none}
 #skills li{background:#efe7da;border-color:#ded2bf}
@@ -401,10 +401,16 @@ main h2{font-size:clamp(42px,5vw,86px)}
 #contact h2{font-size:clamp(36px,4vw,62px);text-wrap:balance;line-height:1.25}
 @media(max-width:480px){#home .btn{padding-inline:7px;font-size:.82rem}}
 /* About */
-#about{display:grid;grid-template-columns:44% 1fr;gap:42px 7%;align-items:center}
+#about{display:grid;grid-template-columns:48% 1fr;column-gap:3%;background:#0b0b0e;box-shadow:0 0 0 100vmax #0b0b0e;clip-path:inset(0 -100vmax);color:#f8f6f3;--purple:#ffcca6;border:0}
+#about h2{color:inherit}
+#about p{color:#d6d5da}
+#about :is(.autograph,.accent,.method b,blockquote){color:var(--purple)}
+#about .method{margin-top:48px}
+#about .method li{border-color:#484346}
 #about>*{width:auto;min-width:0}
 #about h2{font-size:clamp(34px,3.6vw,56px);line-height:1.12;margin:14px 0 26px;text-wrap:balance}
-.portrait img{display:block;width:100%;height:auto;border-radius:24px}
+#about .portrait{display:block;width:100%;height:auto;align-self:center;justify-self:center;mask-image:radial-gradient(ellipse 52% 56% at 50% 47%,black 64%,transparent 100%)}
+@media(min-width:992px){#about .portrait{grid-column:2;grid-row:1/3;width:111%}}
 #about p{margin-bottom:16px;max-width:58ch;font-size:1.04rem;line-height:1.8}
 .bio blockquote{border-inline-start:3px solid #bc6138;padding-inline-start:18px;margin:0 0 20px;color:#90391c;font:italic 400 clamp(22px,1.95vw,31px)/1.25 Georgia,serif;text-wrap:balance}
 [dir=rtl] .bio blockquote{font-family:Estedad,sans-serif;font-style:normal;line-height:1.65}
@@ -419,7 +425,8 @@ main h2{font-size:clamp(42px,5vw,86px)}
 .method b{color:#943b20;font:italic 26px Georgia,serif}
 @media(max-width:991px){
  #about{grid-template-columns:1fr;gap:26px}
- .portrait img{max-width:480px}
+ #about .portrait{max-width:390px;margin-block:-24px}
+ #about .method{margin-top:8px}
  .method ol{grid-template-columns:1fr 1fr;gap:10px}
  .method li{gap:7px;font-size:.9rem}
 }
@@ -581,11 +588,11 @@ main h2{font-size:clamp(42px,5vw,86px)}
     </div>
   </section>
   <section id="about">
-    <div class="portrait">
+    <div class="about-heading">
       <small>03 / About me</small>
       <h2>Behind every project is a problem worth solving.</h2>
-      <img src="about.webp" width="960" height="960" loading="lazy" alt="">
     </div>
+    <img class="portrait" src="masoud-portrait.webp" width="1254" height="1254" loading="lazy" alt="">
     <div class="bio">
       <p>I’m Masoud Azam, a software developer and computer science student at Aria University in Mazar-i-Sharif, Afghanistan.</p>
       <p>I enjoy bringing ideas to life through websites, software and database systems.</p>
