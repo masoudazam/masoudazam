@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-5e2z/wNSGjL0T4Ms/IUR1owBVAl9GwFHlGF5X5uOPT8='; script-src 'self' https://www.googletagmanager.com 'sha256-b0/6513+9RGLF0l8qxq5HygMIlHlSv1UCXKA/kUITP8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-0TBP2HBsH9FEMEXMth50WYgylbl+SMrcHV1lcI1rxEc='; script-src 'self' https://www.googletagmanager.com 'sha256-b0/6513+9RGLF0l8qxq5HygMIlHlSv1UCXKA/kUITP8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -10,8 +10,8 @@
   <meta property="og:title" content="Masoud Azam | Software development portfolio">
   <meta property="og:description" content="Explore Pharmacy PRO and Inventory PRO through demo screenshots, sample sales and profit reports.">
   <meta property="og:url" content="https://masoudazam.github.io/masoudazam/">
-  <meta property="og:image" content="https://masoudazam.github.io/masoudazam/masoud-portrait.webp">
-  <meta property="og:image:alt" content="Black-and-white portrait of Masoud Azam">
+  <meta property="og:image" content="https://masoudazam.github.io/masoudazam/masoud-garden.webp">
+  <meta property="og:image:alt" content="Masoud Azam seated in a sunlit garden">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23291610'/%3E%3Ctext x='4' y='43' font-family='sans-serif' font-weight='bold' font-size='31' letter-spacing='-2' fill='%23fff5e8'%3EMA%3C/text%3E%3Ccircle cx='56' cy='40' r='4' fill='%23ffba7a'/%3E%3C/svg%3E">
@@ -279,7 +279,11 @@ header .navbar,header.raised .navbar{background:none;box-shadow:none;border:0;bo
 .languages button[aria-pressed=true],.btn-primary,.btn-dark{background:#ffefd9;color:#482112;border-color:transparent;box-shadow:none}
 #home{isolation:isolate;position:relative;min-height:min(56vw,920px);padding-block:5vw;border:none}
 .studio{max-width:none;position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;overflow:hidden;background:#0b0b0e;padding:0}
-.studio img{position:absolute;inset-inline-start:46%;bottom:0;width:54%;height:100%;object-fit:contain;object-position:center bottom;mask-image:radial-gradient(ellipse 51% 70% at 50% 62%,black 68%,transparent 100%);animation:drift 12s ease-in-out infinite alternate paused}
+.studio img{display:block;width:100%;height:100%;object-fit:cover;object-position:85% bottom;transform-origin:78% bottom;animation:drift 12s ease-in-out infinite alternate paused}
+@media(min-width:992px){
+ [dir=rtl] #home>div:first-child{margin-inline-start:auto}
+ .studio:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0ef7,#0b0b0edb 36%,#0b0b0eb8 47%,transparent 70%)}
+}
 .motion .studio img{animation-play-state:running}
 @keyframes drift{to{scale:1.035}}
 
@@ -308,7 +312,7 @@ main h2{font-size:clamp(42px,5vw,86px)}
  #home h1{font-size:clamp(39px,12vw,86px)}
  #home p{margin-block:18px;max-width:54ch}
  .studio{position:relative;left:auto;transform:none;width:100vw;max-width:none;flex:none;height:min(92vw,540px);margin:0 calc(50% - 50vw)}
- .studio img{inset-inline-start:0;width:100%;object-position:center;mask-image:linear-gradient(black 66%,transparent)}
+ .studio img{object-position:100% 35%;mask-image:linear-gradient(black 77%,transparent)}
  #home:before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:#0b0b0e;z-index:-1}
 }
 @media(min-width:1600px){#home{min-height:56vw}#home>div:first-child{width:43%}#home h1{font-size:74px}}
@@ -372,7 +376,7 @@ main h2{font-size:clamp(42px,5vw,86px)}
 #privacy .btn{padding:8px 12px;flex:auto}
 @media(max-width:991px){
  #home{padding-block:0 30px}
- .studio{order:-1;height:min(62vw,290px);margin-bottom:-16px}
+ .studio{order:-1;height:min(72vw,490px);margin-bottom:0}
  #home h1{margin-top:14px}
 }
 @media(max-width:480px){
@@ -534,7 +538,7 @@ main h2{font-size:clamp(42px,5vw,86px)}
 <button class="btn btn-outline-secondary" value="allow">Allow analytics</button>
 </form></dialog>
     </div>
-    <div class="studio" aria-hidden="true"><img src="masoud-portrait.webp" width="1254" height="1254" fetchpriority="high" alt=""></div>
+    <div class="studio" aria-hidden="true"><img src="masoud-garden.webp" width="1672" height="941" fetchpriority="high" alt=""></div>
   </section>
   <section id="projects">
     <small>01 / Work</small><h2>Selected projects</h2>
