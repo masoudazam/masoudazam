@@ -24,7 +24,7 @@ h1{font:400 clamp(40px,4.55vw,70px)/1 Georgia,serif;letter-spacing:-.06em;white-
 p{color:#554e46}
 .intro p{max-width:41ch;font-size:clamp(16px,1.25vw,19px)}
 .cta{display:inline-block;padding:13px 24px;margin:30px 0 14px;border-radius:40px}
-.cta:hover{background:#512312}
+@media (hover:hover) and (pointer:fine){.cta:hover{background:#512312}}
 .intro .note{font-size:13px}
 .gallery{min-width:0}
 .screen,dialog{background:#102e30;color:#fff;border:0;padding:0 11px 11px;border-radius:18px;box-shadow:0 18px 36px -18px #1a32266b}
@@ -35,7 +35,8 @@ img,.preview{display:block;width:100%;height:auto;border-radius:8px}
 .preview{cursor:zoom-in}
 .picker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
 .picker button{padding:3px;border:2px solid transparent;border-radius:10px;opacity:.7}
-.picker button:is([aria-pressed=true],:hover){opacity:1;border-color:#983b20}
+.picker button[aria-pressed=true]{opacity:1;border-color:#983b20}
+@media (hover:hover) and (pointer:fine){.picker button:hover{opacity:1;border-color:#983b20}}
 .caption{justify-content:flex-start;align-items:baseline;min-height:82px}
 .caption b{flex:none}
 .caption h2{font-size:18px}
@@ -45,7 +46,7 @@ img,.preview{display:block;width:100%;height:auto;border-radius:8px}
 html:lang(en) :is(.story,.build) h2{font-family:Georgia;font-weight:400;letter-spacing:-.045em}
 .numbers,.build{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
 article{border-top:2px solid #a45335;padding-top:20px}
-article button:hover,.home:hover,footer a:hover{text-decoration:underline}
+@media (hover:hover) and (pointer:fine){article button:hover,.home:hover,footer a:hover{text-decoration:underline}}
 h3{font-size:46px;letter-spacing:-.04em}
 h3 span{font-size:16px;letter-spacing:0}
 .build{grid-template-columns:1fr 1.5fr;padding:58px 0}
@@ -142,3 +143,53 @@ dialog .picker{display:none}
  dialog:has(.magnified) :is(.viewer-note,.picker){display:none}
 }
 @media(max-height:550px){.viewer-note{display:none}}
+
+/* Local tokens keep each standalone page free of extra requests. */
+:root {
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --micro: 300ms;
+  --control: 350ms;
+  --panel-time: 480ms;
+  --reveal: 620ms;
+  --enter: 900ms;
+  --hero-time: 1100ms;
+  --stagger: 100ms;
+  --lift: -4px;
+  --radius: 14px;
+  --rest-shadow: 0 4px 14px #02061912;
+  --lift-shadow: 0 12px 26px #02061924;
+}
+/* Shared by the project viewer and the stock guide. */
+:where(.intro,.build>*,.caption>div,article){min-width:0}
+:is(.step,.build,.numbers,.caption,.viewer-note,.guide){overflow-wrap:anywhere}
+:is(.caption p,.numbers p,.build p,.guide p){text-wrap:pretty}
+.caption p{margin-top:4px}
+:where(footer,.numbers,.guide) a,.numbers button,.home {
+  text-underline-offset:.3em;
+  text-decoration-thickness:1px;
+}
+:where(.guide) table{line-height:1.65}
+@media (pointer:coarse),(max-width:700px){
+  .langs button,.switches button,.bar button,#scale,.numbers button,footer a,.home{min-height:44px}
+  footer a{display:inline-flex;align-items:center}
+  .bar{min-height:44px}
+  .numbers button{text-align:start}
+}
+@media (prefers-reduced-motion:no-preference){
+  button,a,.home>span {
+    transition:color var(--micro),background-color var(--control),border-color var(--micro),
+               opacity var(--micro),translate var(--control) var(--ease-out);
+  }
+  .guide h1,.intro h1{animation:section-in var(--hero-time) var(--ease-out)}
+  .intro .step,.gallery,.guide>p:first-of-type{animation:section-in var(--enter) var(--ease-out) backwards}
+  .intro .step:nth-of-type(2),.gallery{animation-delay:var(--stagger)}
+  .intro .step:nth-of-type(3){animation-delay:calc(2 * var(--stagger))}
+  .intro .step:focus-within,.gallery:focus-within{animation:none}
+  .picker button{transition-duration:var(--micro)}
+  dialog[open] .viewer-note{animation:section-in var(--reveal) var(--ease-out)}
+  @keyframes section-in{from{opacity:.35;translate:0 14px}}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(.hero,.story,.build,dialog,nav,.guide,footer) *{animation:none;transition:none}
+}

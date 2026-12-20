@@ -16,7 +16,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .avatar{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#e4ebff;color:#274dc9;font-weight:700;font-size:13px}
 button,select,summary{font:inherit;cursor:pointer;color:inherit}
 button,.range{border:1px solid var(--border);background:var(--surface);border-radius:9px;font-weight:550;padding:10px 15px;justify-content:center}
-button:hover,.range:hover{border-color:var(--blue)}
+@media (hover:hover) and (pointer:fine){button:hover,.range:hover{border-color:var(--blue)}}
 button:disabled{opacity:.6}
 #theme{padding:9px}
 .heading{justify-content:space-between;flex-wrap:wrap}
@@ -30,9 +30,9 @@ h2{font-size:21px}
 select{appearance:none;background:transparent;border:none;padding:10px 38px 10px 40px}
 option{background:var(--surface)}
 #export,.featured.card{background:#3059ed;color:white;border-color:transparent}
-#export:hover{background:#2046d5}
+@media (hover:hover) and (pointer:fine){#export:hover{background:#2046d5}}
 #cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:28px 0 22px}
-.panel,.card,#status{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 2px 5px #10295705}
+.panel,.card,#status{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--rest-shadow)}
 .card{padding:21px 19px 13px;overflow:hidden}
 .card h2{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:550;letter-spacing:0}
 .live:before{background:#10b981;box-shadow:0 0 0 4px #10b98118}
@@ -71,3 +71,31 @@ th,td{padding:9px;border-bottom:1px solid var(--border)}
 .sample.connected:before{background:#10b981}
 @media(max-width:920px){.site{display:none}}
 @media(max-width:480px){.avatar{display:none}.sample{max-width:102px}}
+
+/* Local tokens keep each standalone page free of extra requests. */
+:root {
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --micro: 300ms;
+  --control: 350ms;
+  --panel-time: 480ms;
+  --reveal: 620ms;
+  --enter: 900ms;
+  --hero-time: 1100ms;
+  --stagger: 100ms;
+  --lift: -4px;
+  --radius: 14px;
+  --rest-shadow: 0 4px 14px #02061912;
+  --lift-shadow: 0 12px 26px #02061924;
+}
+.card h2,.change,#status{overflow-wrap:anywhere}
+.card h2{line-height:1.5}
+:is(button,summary,a,select):focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (pointer:coarse){button,select,summary{min-height:44px}}
+@media (prefers-reduced-motion:no-preference){
+  button,.range{transition:border-color var(--micro),background-color var(--control)}
+  .card{transition:translate var(--panel-time) var(--ease-out),box-shadow var(--panel-time)}
+  @media (hover:hover) and (pointer:fine){
+    .card:hover{translate:0 var(--lift);box-shadow:var(--lift-shadow)}
+  }
+}

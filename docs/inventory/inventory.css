@@ -2,3 +2,4 @@
 .preview img,.gallery.variants .picker img{aspect-ratio:1280/770;object-fit:contain;background:white}
 @media(max-width:380px){h1{font-size:10.6vw}}
 .gallery .preview img,.gallery.variants .picker img{background:#142239}
+.gallery{--thumb-ratio:1280/770}
