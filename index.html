@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-B+Yggdf61QZpm56gwPPd1SCwFiCqoJpYd4UaFUxuKnE='; script-src 'self' https://www.googletagmanager.com 'sha256-CuO4TDQg8m3/AD1sdq2sGYHsx7lMSCLC5I7rLxwHHNo='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ZFu1dTbhKfzc91AxNT0O5Ohl74Ozbi+oiormoqYm+ks='; script-src 'self' https://www.googletagmanager.com 'sha256-CuO4TDQg8m3/AD1sdq2sGYHsx7lMSCLC5I7rLxwHHNo='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -599,6 +599,105 @@ main section h2,#about h2,#skills h2{font-size:clamp(27px,2.45vw,42px);color:whi
 #home .stack b:first-child,#home .stack b:nth-child(2){font:bold 0 Arial}
 #home .stack b:first-child:before,#home .stack b:nth-child(2):before{content:"";width:18px;height:20px;background:white;clip-path:polygon(0 0,100% 0,98% 18%,21% 18%,24% 39%,95% 39%,89% 87%,50% 100%,10% 87%,8% 64%,28% 64%,29% 74%,50% 81%,71% 74%,74% 56%,6% 56%)}
 #home .stack b:nth-child(2):before{clip-path:polygon(0 0,100% 0,90% 87%,50% 100%,10% 87%,8% 64%,28% 64%,30% 74%,50% 81%,71% 74%,74% 56%,22% 56%,20% 39%,76% 39%,79% 18%,2% 18%)}
+
+/* Local tokens keep each standalone page free of extra requests. */
+:root {
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --micro: 300ms;
+  --control: 350ms;
+  --panel-time: 480ms;
+  --reveal: 620ms;
+  --enter: 900ms;
+  --hero-time: 1100ms;
+  --stagger: 100ms;
+  --lift: -4px;
+  --radius: 14px;
+  --rest-shadow: 0 4px 14px #02061912;
+  --lift-shadow: 0 12px 26px #02061924;
+}
+/* Homepage layer. Apply after the existing homepage styles. */
+#projects .face,#skills article,.service-list article,#contactForm {
+  border-radius:var(--radius);
+  box-shadow:var(--rest-shadow);
+  min-width:0;
+}
+#skills article,.service-list article {
+  border:1px solid #273354;
+  background:#0b1329;
+  padding:clamp(16px,1.5vw,24px);
+}
+#skills article{height:100%}
+#skills li{padding:6px 10px;line-height:1.5;overflow-wrap:anywhere}
+.service-list{display:grid;gap:16px}
+.service-list article:first-child{padding-top:clamp(16px,1.5vw,24px)}
+.service-list article>div,.card-body,.reverse{min-width:0}
+#projects :is(.card-body,.reverse){padding:clamp(18px,1.6vw,26px)}
+:is(.card-body,.reverse,.service-list,.bio) :is(p,h3,a,li) {
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+:is(.card-body,.reverse,.service-list) p{line-height:1.72}
+[dir=rtl] :is(.card-body,.reverse,.service-list) p{line-height:1.95}
+#projects .reverse p{margin-bottom:8px}
+#projects .gallery-link{background:#20204e;color:#e3dfff}
+#projects .turn{min-height:44px}
+:where(header,main,footer) :is(button,summary,a,input,select,textarea):focus-visible {
+  outline:3px solid #baaaff;
+  outline-offset:3px;
+}
+#projects .face:focus-within,.service-list article:focus-within{border-color:#a992ff}
+@media (pointer:coarse),(max-width:700px){
+  .languages button,#motion,#menu,#links a,.bio summary{min-height:44px}
+  #skills article,.service-list article{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .motion #home :is(h1,p,.d-flex){animation-duration:var(--hero-time);animation-timing-function:var(--ease-out)}
+  .motion #home p{animation-delay:var(--stagger)}
+  .motion #home .d-flex{animation-delay:calc(2 * var(--stagger))}
+  .motion #home .available:before{animation:none}
+  .motion .snippet{animation-duration:11s}
+  .motion .entered:is(h2,article:not(.flip-card)),.motion .method ol.entered li{
+    animation-duration:var(--enter);
+    animation-timing-function:var(--ease-out);
+  }
+  .motion .rotor{transition:transform 720ms var(--ease-in-out)}
+  .motion details[open] p{animation:appear var(--reveal) var(--ease-out)}
+  .motion :is(.service-list article,#skills article,#projects .face,#skills li){
+    transition:translate var(--panel-time) var(--ease-out),border-color var(--panel-time),
+               background-color var(--panel-time),box-shadow var(--panel-time);
+  }
+  .motion :is(.btn,.direct,.turn,.gallery-link,.languages button,.service-list a,#links a,.form-control){
+    transition:color var(--micro),border-color var(--control),background-color var(--control),
+               translate var(--control) var(--ease-out),box-shadow var(--control);
+  }
+  .motion #links a:after{transition:transform var(--micro) var(--ease-out)}
+  .motion :is(.turn svg,.service-list svg,.demo-cover img){transition:transform var(--panel-time) var(--ease-out),translate var(--micro) var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){
+    .motion .magnetic:hover:not(:focus-visible){transition-duration:var(--micro)}
+    .motion :is(.service-list article,#skills article,#projects .flip-card):hover{
+      translate:0 var(--lift);
+      box-shadow:var(--lift-shadow);
+    }
+    .motion #projects .flip-card{transition:translate var(--panel-time) var(--ease-out),box-shadow var(--panel-time)}
+    .motion :is(.service-list article,#skills article):hover,.motion .flip-card:hover .face{
+      border-color:#6766b9;
+      background-color:#101a36;
+    }
+    .motion .demo-cover:hover img{transform:scale(1.018)}
+    .motion .turn:hover svg{transform:rotate(-8deg)}
+    .motion #projects .gallery-link:hover{background:#473ab1;color:white}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html.motion :is(header,main,footer) *,html.motion :is(header,main,footer) ::before,
+  html.motion :is(header,main,footer) ::after,html.motion header:after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+/* Only move the outer panel. Keep the two faces in their existing 3D grid. */
+#projects .flip-card{border-radius:var(--radius)}
 </style>
 </head>
 <body>
