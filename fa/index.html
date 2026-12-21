@@ -2,7 +2,7 @@
 <html lang="fa-AF" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-aEf8sBt6lpHLHvWFvXNhQTy3P8ke6ANLoKuGgJ7ijoM='; script-src 'self' https://www.googletagmanager.com 'sha256-AnshaRy/HX/TYkduY6Arch2VTcjzHiS3fZZNPjKyAZ0='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-nYX127GQXVdZ1WxhIQg2c4re5MnwP+EjOPt/ZcvAq7o='; script-src 'self' https://www.googletagmanager.com 'sha256-hivz1/W+lmZpmKaijRF5xB/i/gof9ZEh4nnP2IyR4v4='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23291610'/%3E%3Ctext x='4' y='43' font-family='sans-serif' font-weight='bold' font-size='31' letter-spacing='-2' fill='%23fff5e8'%3EMA%3C/text%3E%3Ccircle cx='56' cy='40' r='4' fill='%23ffba7a'/%3E%3C/svg%3E">
@@ -704,6 +704,21 @@ main section h2,#about h2,#skills h2{font-size:clamp(27px,2.45vw,42px);color:whi
 }
 /* Only move the outer panel. Keep the two faces in their existing 3D grid. */
 #projects .flip-card{border-radius:var(--radius)}
+/* Skip offscreen mobile layout until needed. Remember actual heights after rendering. */
+@media (max-width:575px) {
+  :is(#skills,#projects,#services,#contact) {
+    content-visibility:auto;
+    overflow-clip-margin:40px;
+  }
+  #skills {contain-intrinsic-block-size:auto 725px}
+  #projects {contain-intrinsic-block-size:auto 1560px}
+  #services {contain-intrinsic-block-size:auto 1260px}
+  #contact {contain-intrinsic-block-size:auto 1430px}
+  [dir=rtl] #skills {contain-intrinsic-block-size:auto 755px}
+  [dir=rtl] #projects {contain-intrinsic-block-size:auto 1650px}
+  [dir=rtl] #services {contain-intrinsic-block-size:auto 1420px}
+  [dir=rtl] #contact {contain-intrinsic-block-size:auto 1540px}
+}
 </style>
 </head>
 <body>
@@ -950,13 +965,19 @@ function setupLanguages(){
   const root=document.documentElement;
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const pairs=[];
+  const reverse = new Map();
+  if (root.lang === 'fa-AF') {
+    for (const [en,translation] of persian) reverse.set(translation,en);
+  }
   while(walker.nextNode()){
     const node=walker.currentNode, en=node.data, key=en.trim();
-    if (root.lang === 'fa-AF' && !node.parentElement.closest('script,[role=status]')) {
-      const match=[...persian].find(([,value])=>value===key);
-      if (match) { pairs.push([node,en.replace(key,match[0]),en]); continue; }
+    if (!key || node.parentElement.closest('script,[role=status]')) continue;
+    if (reverse.has(key)) {
+      const original=reverse.get(key);
+      pairs.push([node,en.replace(key,original),en]);
+      continue;
     }
-    if(persian.has(key) && !node.parentElement.closest('script,[role=status]'))
+    if(persian.has(key))
       pairs.push([node,en,en.replace(key,persian.get(key))]);
   }
   const meta=document.querySelector('meta[name=description]');
@@ -997,7 +1018,10 @@ function setupLanguages(){
       card('description').content=meta.content;
       card('image:alt').content=fa?'طرح لپ‌تاپ با داشبورد نرم‌افزار':'Laptop illustration showing a software dashboard';
     }
-    for(const [node,en,prs] of pairs)node.data=fa?prs:en;
+    for(const [node,en,prs] of pairs){
+      const text=fa?prs:en;
+      if(node.data!==text)node.data=text;
+    }
     for (const link of document.querySelectorAll('.direct, .gallery-link')) {
       const project = link.closest('article').querySelector('h3').textContent.trim();
       link.setAttribute('aria-label', link.textContent.trim() + ' ' + project);
