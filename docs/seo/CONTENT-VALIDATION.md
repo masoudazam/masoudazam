@@ -20,7 +20,7 @@ All checks below concern the review branch. The deployment architecture remains 
 |No functional or visual regressions observed in these checks|PASS|Test environment used reduced motion. No CSS changes.|
 |Physical devices, screen readers, other engines, field metrics and search ranking|NOT VERIFIED|No claims beyond these tests.|
 |Content documentation|PASS|Original and revised text, source scope, reasons and benefits in CONTENT-CHANGELOG.md.|
-|GitHub review|NOT VERIFIED|At commit time #1 was already merged. Review link and confirmation belong in delivery report.|
+|GitHub review|PASS|Posted the [follow-up](https://github.com/masoudazam/masoudazam/pull/1#issuecomment-7926530022) on merged #1. [PR #2](https://github.com/masoudazam/masoudazam/pull/2) is open for review on the same branch.|
 |No production release|PASS|Changes target the existing feature branch only.|
 
 ## Performance
