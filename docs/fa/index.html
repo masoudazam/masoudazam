@@ -2,7 +2,7 @@
 <html lang="fa-AF" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-nYX127GQXVdZ1WxhIQg2c4re5MnwP+EjOPt/ZcvAq7o='; script-src 'self' https://www.googletagmanager.com 'sha256-hivz1/W+lmZpmKaijRF5xB/i/gof9ZEh4nnP2IyR4v4='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-nYX127GQXVdZ1WxhIQg2c4re5MnwP+EjOPt/ZcvAq7o='; script-src 'self' https://www.googletagmanager.com 'sha256-VEEGGkA/T50mmpjO897IX3rISQ3OfeMR10HAiotIWno='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23291610'/%3E%3Ctext x='4' y='43' font-family='sans-serif' font-weight='bold' font-size='31' letter-spacing='-2' fill='%23fff5e8'%3EMA%3C/text%3E%3Ccircle cx='56' cy='40' r='4' fill='%23ffba7a'/%3E%3C/svg%3E">
@@ -963,22 +963,28 @@ function menuLabel(open) {
 }
 function setupLanguages(){
   const root=document.documentElement;
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  const pairs=[];
-  const reverse = new Map();
-  if (root.lang === 'fa-AF') {
-    for (const [en,translation] of persian) reverse.set(translation,en);
-  }
-  while(walker.nextNode()){
-    const node=walker.currentNode, en=node.data, key=en.trim();
-    if (!key || node.parentElement.closest('script,[role=status]')) continue;
-    if (reverse.has(key)) {
-      const original=reverse.get(key);
-      pairs.push([node,en.replace(key,original),en]);
-      continue;
+  // Static entries already contain the requested language. Only index text
+  // when a visitor switches languages, before changing the document language.
+  let pairs;
+  function indexTranslations(){
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const pairs=[];
+    const reverse = new Map();
+    if (root.lang === 'fa-AF') {
+      for (const [en,translation] of persian) reverse.set(translation,en);
     }
-    if(persian.has(key))
-      pairs.push([node,en,en.replace(key,persian.get(key))]);
+    while(walker.nextNode()){
+      const node=walker.currentNode, en=node.data, key=en.trim();
+      if (!key || node.parentElement.closest('script,[role=status]')) continue;
+      if (reverse.has(key)) {
+        const original=reverse.get(key);
+        pairs.push([node,en.replace(key,original),en]);
+        continue;
+      }
+      if(persian.has(key))
+        pairs.push([node,en,en.replace(key,persian.get(key))]);
+    }
+    return pairs;
   }
   const meta=document.querySelector('meta[name=description]');
   const title='Masoud Azam | Web and Desktop Software Developer';
@@ -989,6 +995,8 @@ function setupLanguages(){
   const projects=[...document.querySelectorAll('#projects a[href]')].filter(a=>/\/(inventory|pharmacy)\/(fa\/)?$/.test(a.pathname));
   const controls=document.querySelectorAll('[data-language]');
   function apply(lang){
+    if (root.lang === lang) return;
+    pairs ??= indexTranslations();
     const fa=lang==='fa-AF';
     document.querySelector('.dismiss').setAttribute('aria-label',fa?'بستن':'Close');
     root.lang=lang;root.dir=fa?'rtl':'ltr';
@@ -1022,11 +1030,7 @@ function setupLanguages(){
       const text=fa?prs:en;
       if(node.data!==text)node.data=text;
     }
-    for (const link of document.querySelectorAll('.direct, .gallery-link')) {
-      const project = link.closest('article').querySelector('h3').textContent.trim();
-      link.setAttribute('aria-label', link.textContent.trim() + ' ' + project);
-    }
-    for(const control of controls) control.setAttribute('aria-pressed',control.dataset.language===lang);
+    labelControls();
     document.querySelector('nav').setAttribute('aria-label',fa?'منوی اصلی':'Main');
     document.querySelector('.brand').setAttribute('aria-label',fa?'صفحهٔ اصلی مسعود اعظم':'MA. Masoud Azam home');
     const menu=document.querySelector('#menu'), motion=document.querySelector('#motion');
@@ -1047,7 +1051,14 @@ function setupLanguages(){
     apply(control.dataset.language);
     try{localStorage.setItem('ma-portfolio-lang',root.lang)}catch{}
   };
-  apply(root.lang);
+  function labelControls(){
+    for (const link of document.querySelectorAll('.direct, .gallery-link')) {
+      const project = link.closest('article').querySelector('h3').textContent.trim();
+      link.setAttribute('aria-label', link.textContent.trim() + ' ' + project);
+    }
+    for(const control of controls) control.setAttribute('aria-pressed',control.dataset.language===root.lang);
+  }
+  labelControls();
 
 }
 let suggestionSource = null;
@@ -1077,7 +1088,7 @@ function setupCards(){
     details.replaceWith(open);
     const back=document.createElement('div');
     back.className='face reverse';
-    back.innerHTML='<div class="caption"><small>Project details</small></div><button class="turn">Back to overview'+icon+'</button>';
+    back.innerHTML='<div class="caption"><small>'+localText('Project details')+'</small></div><button class="turn">'+localText('Back to overview')+icon+'</button>';
     const glyph=front.querySelector('.cover svg').cloneNode(true);
     glyph.setAttribute('aria-hidden','true');
     back.firstChild.append(glyph);
@@ -1088,7 +1099,7 @@ function setupCards(){
       const link=document.createElement('a');
       link.href=page.href;
       link.className='gallery-link';
-      link.textContent='View screenshots ↗';
+      link.textContent=localText('View screenshots ↗');
       back.querySelector('.similar').before(link);
       back.addEventListener('click',e=>{
         if(!e.target.closest('a,button'))location.assign(page.href);
@@ -1339,7 +1350,7 @@ const inquiry=new URLSearchParams(location.search).get('project');
 if(['pharmacy','inventory'].includes(inquiry)){
   const subject=document.querySelector('[name=subject]');
   subject.form.elements.projectType.value = 'demo';
-  if(!subject.value)suggest(subject,document.querySelector('#projects a[href*="/'+inquiry+'/"]').closest('.flip-card'));
+  if(!subject.value)suggest(subject,document.querySelector('#projects a[href*="'+inquiry+'/"]').closest('.flip-card'));
 }
 // Resolve the inline consent panel before first paint, even on a slow connection.
 const analyticsConsent = (() => {
@@ -1369,7 +1380,7 @@ const analyticsConsent = (() => {
   return state;
 })();
 </script>
-<script id="ui-ready" src="../ga-config.js?v=2" integrity="sha256-L5nR0eKFlTmcfK3GiiLdt+jTGyBiD0NmS3kxVvNLnwY="></script>
-<script src="../measurement.js?v=consent2" integrity="sha256-rITPluJ2V765mShtvCG8HJWhKTakJoobBnHWl2ftoz0="></script>
+<script defer id="ui-ready" src="../ga-config.js?v=2" integrity="sha256-L5nR0eKFlTmcfK3GiiLdt+jTGyBiD0NmS3kxVvNLnwY="></script>
+<script defer src="../measurement.js?v=consent2" integrity="sha256-rITPluJ2V765mShtvCG8HJWhKTakJoobBnHWl2ftoz0="></script>
 </body>
 </html>
