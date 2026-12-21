@@ -67,6 +67,8 @@ switches.onclick = event => {
 };
 function apply(lang) {
   fa = lang === 'fa-AF';
+  const guide = document.querySelector('.guide-link');
+  if (guide) guide.href = fa ? '../stock-guide/fa/' : '../stock-guide/';
   shotLang = fa ? 'fa' : 'en';
   document.documentElement.lang = lang;
   document.documentElement.dir = fa ? 'rtl' : 'ltr';
