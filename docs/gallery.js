@@ -1,3 +1,6 @@
+const pageDescription = document.querySelector('meta[name="description"]');
+const originalDescription = pageDescription.content;
+const originalTitle = document.title;
 const q = selector => document.querySelector(selector);
 const dialog = q('dialog'), switches = q('.switches'), gallery = q('.gallery');
 const labels = [...document.querySelectorAll('[data-fa]')].map(el => [el, el.textContent]);
@@ -69,7 +72,8 @@ function apply(lang) {
   document.documentElement.dir = fa ? 'rtl' : 'ltr';
   labels.forEach(([el,en]) => el.textContent = fa ? el.dataset.fa : en);
   langs.forEach(el => el.setAttribute('aria-pressed',el.lang === lang));
-  document.title = projectName + (fa?' · مسعود اعظم':' · Masoud Azam');
+  pageDescription.content = fa ? pageDescription.dataset.descriptionFa : originalDescription;
+  document.title = fa ? projectName + ' · مسعود اعظم' : originalTitle;
   show(current);
 }
 langs.forEach(el => el.onclick = () => {
