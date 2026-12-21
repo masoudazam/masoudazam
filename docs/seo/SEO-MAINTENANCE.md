@@ -1,0 +1,9 @@
+# Release and maintenance
+
+1. Run python3 refresh_integrity.py after script or inline style edits. Review the diff, run python3 check_seo.py without Python optimization flags and follow SECURITY.md. Test both languages, gallery paths and consent before a release.
+2. After approval merge into main. Publish reviewed public assets from docs to the gh-pages root, excluding docs/seo. Keep .nojekyll. Include the changed HTML, scripts and sitemap in one release. Check HTTPS status, script integrity and consent after deployment. Roll back by reverting the release commit if needed.
+3. Add https://masoudazam.github.io/masoudazam/ as a URL-prefix property in Google Search Console. Use the exact HTML verification file or tag Google supplies. Publish it with approval and retain it. Do not request DNS ownership of github.io.
+4. In Bing Webmaster Tools import the verified property or add the same prefix and use the supplied verification file or tag. Never commit access credentials.
+5. Submit https://masoudazam.github.io/masoudazam/sitemap.xml to both services only after it returns XML and HTTP 200. Inspect all four URLs for crawl access, rendered content and selected canonical. Check analytics stays noindex. Request recrawling after substantial changes.
+6. Only with control of https://masoudazam.github.io/robots.txt review all projects on that host and consider a Sitemap directive pointing to this XML. A project-folder robots file will not set crawler policy.
+7. Monthly review indexing exclusions, broken links, search queries and mobile Core Web Vitals at the 75th percentile. Track LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. If CrUX has insufficient traffic, label lab tests separately. Repeat cold mobile audits and compare distributions. Check link previews and refresh project examples when features change. Consider an illustrated reconciliation guide or an independently addressable Dari edition.
