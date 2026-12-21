@@ -191,3 +191,11 @@ docs/stock-guide/fa/index.html | WebPage description | Dari | با یک مثال
 docs/stock-guide/fa/index.html | Article name | Dari | از اکسل تا ثبت موجودی دواخانه | ثبت موجودی دواخانه در اکسل به تفکیک بچ &#124; مسعود اعظم | Match visible topic and scope | ثبت موجودی دواخانه در اکسل به تفکیک بچ  | Preview the right page
 docs/stock-guide/fa/index.html | Article description | Dari | با یک مثال فرضی، موجودی دواخانه را بر اساس دسته، تعداد، شمارهٔ بچ و تاریخ انقضا در اکسل منظم کنید. | با مثال ۳۲ بسته دوای فرضی یاد بگیرید چگونه تعداد، شمارهٔ بچ و تاریخ انقضا را در اکسل ثبت کنید و موجودی هر بچ را با شمارش روی قفسه بسنجید. | Match visible topic and scope | ثبت موجودی دواخانه در اکسل به تفکیک بچ  | Preview the right page
 docs/stock-guide/fa/index.html | Article headline | Dari | از اکسل تا ثبت موجودی دواخانه | چگونه موجودی دواخانه را در اکسل به تفکیک بچ ثبت کنیم؟ | Match visible topic and scope | ثبت موجودی دواخانه در اکسل به تفکیک بچ  | Preview the right page
+Home | Navigation / accessible names | Dari | دربارهٔ من | معرفی | Distinct reverse translation | — | Keep English control names after switching
+Home | Navigation / accessible names | Dari | مدیریت موجودی | برای Inventory PRO | Distinct reverse translation | — | Keep English control names after switching
+Home | Navigation / accessible names | Dari | تمرین تنظیمات SSH | برای تمرین تنظیمات SSH | Distinct reverse translation | — | Keep English control names after switching
+Home | Final polish | Dari | خدمات‌تان | خدماتتان | Remove repetition | — | Read a shorter phrase
+Home | Final polish | Dari | در این نمونهٔ ویندوزی، فروش یک فروشگاه را از فاکتور تا ثبت موجودی و گزارش سود خالص دنبال کنید. | در این نمونهٔ ویندوزی ببینید چگونه یک فروش در فاکتور، موجودی کالا و گزارش سود خالص ثبت می‌شود. | Remove repetition | — | Read a shorter phrase
+Home | Final polish | Dari | درخواست نمایش برنامه —  | درخواست نمایش —  | Remove repetition | — | Read a shorter phrase
+Home | Return from Dari to English | EN | Dari page title and description persisted | English page title and description restored | Use the same bilingual script in both entries | Masoud Azam | Match the language selected
+Home | Social cards on switch | Both | Original entry language | Selected title, description and image alternative | Synchronize preview fields | — | Consistent document metadata
