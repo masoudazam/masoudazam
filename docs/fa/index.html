@@ -2,13 +2,14 @@
 <html lang="fa-AF" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-8ZkXdJABsICoUO+ysj4d5XX2TAvu5GlJhmY9u4l6WuM='; script-src 'self' https://www.googletagmanager.com 'sha256-CYGyAXq8WwiK5BS2t2LyD447wdblqR94JGT4pdgi1H8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-aEf8sBt6lpHLHvWFvXNhQTy3P8ke6ANLoKuGgJ7ijoM='; script-src 'self' https://www.googletagmanager.com 'sha256-CYGyAXq8WwiK5BS2t2LyD447wdblqR94JGT4pdgi1H8='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23291610'/%3E%3Ctext x='4' y='43' font-family='sans-serif' font-weight='bold' font-size='31' letter-spacing='-2' fill='%23fff5e8'%3EMA%3C/text%3E%3Ccircle cx='56' cy='40' r='4' fill='%23ffba7a'/%3E%3C/svg%3E">
   <!-- Paint after the inline language and menu setup, before external analytics scripts. -->
   <link rel="expect" href="#ui-ready" blocking="render">
-  <link rel="preload" as="image" imagesrcset="/masoudazam/assets/workspace-480.webp 480w, /masoudazam/assets/workspace-720.webp 720w, /masoudazam/assets/workspace-1080.webp 1080w, /masoudazam/workspace.webp 1448w" imagesizes="(max-width: 520px) 85vw, (max-width: 991px) 442px, (max-width: 1400px) 42vw, 570px" fetchpriority="high">
+  <link rel="preload" as="font" media="(min-width: 768px)" type="font/woff2" crossorigin href="/masoudazam/assets/fonts/Estedad-Portfolio.woff2">
+  <link rel="preload" as="image" media="(min-width: 768px)" type="image/avif" imagesrcset="/masoudazam/assets/workspace-480.avif 480w, /masoudazam/assets/workspace-720.avif 720w, /masoudazam/assets/workspace-1080.avif 1080w, /masoudazam/assets/workspace-1448.avif 1448w" imagesizes="(max-width: 520px) 85vw, (max-width: 991px) 442px, (max-width: 1400px) 42vw, 570px" fetchpriority="high">
 <title>مسعود اعظم | توسعه‌دهندهٔ وب و نرم‌افزار دسکتاپ</title>
 <meta name="description" content="مسعود اعظم، دانشجوی کمپیوتر ساینس در دانشگاه آریا. نمونه‌کارهای من در برنامه‌نویسی، پایگاه داده و توسعهٔ وب.">
 <link rel="canonical" href="https://masoudazam.github.io/masoudazam/fa/">
@@ -157,6 +158,7 @@ li{background:#2b2b35;color:#dedee8}
 #motion::before{content:"";display:block;margin:auto;width:0;height:0;border-left:12px solid white;border-block:8px solid transparent;transform:translateX(2px)}
 .motion #motion::before{width:12px;height:15px;border:0;border-inline:4px solid white;transform:none}
 @font-face{font-family:Estedad;src:url("/masoudazam/assets/fonts/Estedad-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Estedad;src:url("/masoudazam/assets/fonts/Estedad-Portfolio.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+A,U+20-7E,U+A9,U+B7,U+D7,U+60C,U+61F,U+621-65F,U+66C,U+67E,U+686,U+698,U+6A9,U+6AF,U+6CC,U+6F0-6F9,U+200C,U+2013,U+2019,U+2197,U+2212,U+2442}
 .languages{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #54545f;border-radius:30px;background:#202027;color:#aaa;font:700 12px Manrope,sans-serif}
 .languages button{border:0;background:transparent;color:#e6e5ec;border-radius:22px;padding:0 9px;height:34px;min-width:42px}
 .languages button[aria-pressed=true]{background:#ffa47d;color:#241311}
@@ -738,7 +740,7 @@ main section h2,#about h2,#skills h2{font-size:clamp(27px,2.45vw,42px);color:whi
 </form></dialog>
     </div>
     <div class="visual" dir="ltr" aria-hidden="true">
-      <img src="/masoudazam/workspace.webp" srcset="/masoudazam/assets/workspace-480.webp 480w, /masoudazam/assets/workspace-720.webp 720w, /masoudazam/assets/workspace-1080.webp 1080w, /masoudazam/workspace.webp 1448w" sizes="(max-width: 520px) 85vw, (max-width: 991px) 442px, (max-width: 1400px) 42vw, 570px" width="1448" height="1086" fetchpriority="high" alt="">
+      <picture><source type="image/avif" srcset="/masoudazam/assets/workspace-480.avif 480w, /masoudazam/assets/workspace-720.avif 720w, /masoudazam/assets/workspace-1080.avif 1080w, /masoudazam/assets/workspace-1448.avif 1448w" sizes="(max-width: 520px) 85vw, (max-width: 991px) 442px, (max-width: 1400px) 42vw, 570px"><img src="/masoudazam/workspace.webp" srcset="/masoudazam/assets/workspace-480.webp 480w, /masoudazam/assets/workspace-720.webp 720w, /masoudazam/assets/workspace-1080.webp 1080w, /masoudazam/workspace.webp 1448w" sizes="(max-width: 520px) 85vw, (max-width: 991px) 442px, (max-width: 1400px) 42vw, 570px" width="1448" height="1086" fetchpriority="high" alt=""></picture>
       <div class="snippet"><div>&lt;/&gt; developer.js <i></i></div><code><b>const</b> developer = {<br>  name: <em>"Masoud Azam"</em>,<br>  stack: [<em>"C#"</em>, <em>"SQL"</em>, <em>"JS"</em>]<br>};</code></div>
     </div>
   </section>
