@@ -16,7 +16,7 @@ for page in root.rglob('index.html'):
             raise ValueError('Expected a local script under docs')
         return match[1] + ' integrity="' + digest(script.read_bytes()) + '">'
     html = re.sub(r'(<script[^>]* src="([^"]+)")(?: integrity="[^"]*")?>', pin, html)
-    if page.parent == root:
+    if '<style>' in html and '<script>' in html:
         for tag in ('style', 'script'):
             data = html.split('<'+tag+'>')[1].split('</'+tag+'>')[0]
             html = re.sub('('+tag+"-src [^;]*?)sha256-[^']+", lambda m: m[1]+digest(data.encode()), html)

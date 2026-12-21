@@ -1,10 +1,6 @@
-const pageDescription = document.querySelector('meta[name="description"]');
-const originalDescription = pageDescription.content;
-const originalTitle = document.title;
 const q = selector => document.querySelector(selector);
 const dialog = q('dialog'), switches = q('.switches'), gallery = q('.gallery');
-const labels = [...document.querySelectorAll('[data-fa]')].map(el => [el, el.textContent]);
-const langs = document.querySelectorAll('.langs button');
+const prefix = document.documentElement.lang === 'fa-AF' ? '../' : '';
 const scale = q('#scale'), pane = q('.large');
 let current = 0, fa = false, shotLang = 'en', theme = 'light';
 
@@ -41,14 +37,14 @@ function show(index) {
     btn.setAttribute('aria-pressed', btn.dataset.shot === shotLang || btn.dataset.theme === appearance);
   }
   thumbs.forEach((btn,i) => {
-    const src = 'thumb/'+photo(slides[i][0]);
+    const src = prefix+'thumb/'+photo(slides[i][0]);
     if (btn.firstChild.getAttribute('src') !== src) btn.firstChild.src = src;
     btn.setAttribute('aria-label',slides[i][fa?2:1]);
     btn.setAttribute('aria-pressed',i === current);
   });
   const mode = fa ? (appearance === 'dark'?'تاریک':'روشن') : appearance;
   for (const img of [q('.preview img'),q('dialog img')]) {
-    if (img.getAttribute('src') !== photo(name)) img.src = photo(name);
+    if (img.getAttribute('src') !== prefix+photo(name)) img.src = prefix+photo(name);
     img.alt = [title, shotLang === 'fa' ? (fa?'فارسی':'Persian') : (fa?'انگلیسی':'English'), mode].join(' · ');
   }
   q('.position').textContent = q('.caption b').textContent = (current+1)+' / '+slides.length;
@@ -65,26 +61,10 @@ switches.onclick = event => {
   theme = btn.dataset.theme || theme;
   show(current);
 };
-function apply(lang) {
-  fa = lang === 'fa-AF';
-  const guide = document.querySelector('.guide-link');
-  if (guide) guide.href = fa ? '../stock-guide/fa/' : '../stock-guide/';
-  shotLang = fa ? 'fa' : 'en';
-  document.documentElement.lang = lang;
-  document.documentElement.dir = fa ? 'rtl' : 'ltr';
-  labels.forEach(([el,en]) => el.textContent = fa ? el.dataset.fa : en);
-  langs.forEach(el => el.setAttribute('aria-pressed',el.lang === lang));
-  pageDescription.content = fa ? pageDescription.dataset.descriptionFa : originalDescription;
-  document.title = fa ? projectName + ' · مسعود اعظم' : originalTitle;
-  show(current);
-}
-langs.forEach(el => el.onclick = () => {
-  apply(el.lang);
-  try {localStorage.setItem('ma-portfolio-lang',el.lang)} catch {}
-});
-let lang;
-try {lang = localStorage.getItem('ma-portfolio-lang')} catch {}
-apply(lang === 'fa-AF' ? lang : 'en');
+// The document URL selects the page language. Screenshot controls remain independent.
+fa = document.documentElement.lang === 'fa-AF';
+shotLang = fa ? 'fa' : 'en';
+show(0);
 
 // Move the same controls into the viewer so selections stay in sync.
 function expand() {
