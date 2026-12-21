@@ -33,20 +33,20 @@
 <div dir="ltr" class="langs"><a lang="en" href="./" aria-current="page">ENG</a><a lang="fa-AF" href="fa/">PRS</a></div></nav></header>
 <main><section class="guide">
 <small>Practical guide · Fictional data</small>
-<h1>How to move pharmacy stock from Excel to a structured register</h1>
-<p>Imagine you have 32 packs of Sample A. One row for all 32 hides which packs expire first.</p>
+<h1>How to prepare pharmacy stock records in Excel by batch</h1>
+<p>You have 32 packs of one medicine. If you enter only the total, how will you know which packs expire first?</p>
 <h2>1. Work on a copy</h2>
 <p>Keep the original workbook safe. In a copy, standardize each product’s name and specifications, assign a category and choose one counting unit. Never add packs and individual units together.</p>
 <h2>2. Give each batch its own row</h2>
-<p>Store batch codes as text to preserve leading zeros. Use year-month-day for dates. Flag missing dates for review instead of guessing.</p>
+<p>Format the batch column as text before typing 001-A. Otherwise, Excel may drop leading zeros from numeric codes. Use YYYY-MM-DD for expiry dates. Flag unknown dates for review.</p>
 <table><caption>Sample A · Fictional entries</caption>
 <thead><tr><th>Category</th><th>Packs</th><th>Batch</th><th>Expiry</th></tr></thead>
 <tbody>
 <tr><td>Tablets</td><td>12</td><td><bdi>001-A</bdi></td><td><bdi dir="ltr">2027-03-15</bdi></td></tr>
 <tr><td>Tablets</td><td>20</td><td><bdi>002-B</bdi></td><td><bdi dir="ltr">2027-09-30</bdi></td></tr>
 </tbody></table>
-<h2>3. Reconcile before transferring</h2>
+<h2>3. Check the totals against the shelf count</h2>
 <p>12 plus 20 gives 32 packs. Manually enter just these rows in a test register first. Compare each batch with a shelf count and the total with the original sheet. If they differ, look for duplicate rows or mixed units.</p>
-<p>This exercise covers data preparation and assumes no automatic Excel import. Pharmacy PRO is still in development.</p>
-<a class="guide-link" href="../pharmacy/">Back to the Pharmacy PRO demo</a>
+<p>This is a manual check. The example does not import an Excel file into Pharmacy PRO, which is still in development.</p>
+<a class="guide-link" href="../pharmacy/">View the Pharmacy PRO demo</a>
 </section></main></body></html>
