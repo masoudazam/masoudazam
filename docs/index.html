@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-blPwyx++D4jCASRwWz3VgrEA3S1rONX+raoL6nszlDM='; script-src 'self' https://www.googletagmanager.com 'sha256-4ADINGvmrDYhem2NRVmWdHdCYxOkJo8wPAy7l1leavM='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-blPwyx++D4jCASRwWz3VgrEA3S1rONX+raoL6nszlDM='; script-src 'self' https://www.googletagmanager.com 'sha256-rzu1GEvI5acovvHCnCSPi6Vxxd0wCpz9QHvTGk3tRYU='; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Masoud Azam, computer science student at Aria University. Explore my work in C#, SQL Server and web development.">
@@ -1274,8 +1274,35 @@ if(['pharmacy','inventory'].includes(inquiry)){
   subject.form.elements.projectType.value = 'demo';
   if(!subject.value)suggest(subject,document.querySelector('#projects a[href="'+inquiry+'/"]').closest('.flip-card'));
 }
+// Resolve the inline consent panel before first paint, even on a slow connection.
+const analyticsConsent = (() => {
+  if (location.hostname !== 'masoudazam.github.io') return null;
+  const key = 'portfolio-ga-choice-v1';
+  const panel = document.querySelector('#privacy');
+  const options = document.querySelector('#privacyOptions');
+  options.hidden = false;
+  panel.querySelector('.dismiss').onclick = () => panel.close('');
+  panel.addEventListener('keydown', event => { if(event.key==='Escape') panel.close(''); });
+  options.onclick = () => {
+    if (panel.open) panel.close('');
+    panel.showModal();
+  };
+  let choice;
+  try { choice = localStorage.getItem(key); } catch {}
+  const state = {choice, notify: null};
+  panel.onclose = () => {
+    const value = panel.returnValue;
+    panel.returnValue = '';
+    if (value !== 'allow' && value !== 'deny') return;
+    state.choice = value;
+    try { localStorage.setItem(key, value); } catch {}
+    state.notify?.(value);
+  };
+  if (choice !== 'allow' && choice !== 'deny') panel.open = true;
+  return state;
+})();
 </script>
 <script id="ui-ready" src="./ga-config.js?v=2" integrity="sha256-L5nR0eKFlTmcfK3GiiLdt+jTGyBiD0NmS3kxVvNLnwY="></script>
-<script src="./measurement.js?v=inline1" integrity="sha256-bLjGeZ+JzQWbTsNFNlZ/GrOQSV5icz8JJDaltdTCJic="></script>
+<script src="./measurement.js?v=consent2" integrity="sha256-rITPluJ2V765mShtvCG8HJWhKTakJoobBnHWl2ftoz0="></script>
 </body>
 </html>
