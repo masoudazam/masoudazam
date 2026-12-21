@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self' data:; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" type="image/svg+xml" href="../../assets/ma.svg">
-<link rel="stylesheet" href="../../pharmacy/project.css?v=83"><script defer src="../guide.js?v=3" integrity="sha256-QIzb+RqKVgFeDCKGVycxkqg6xHyfcsKmmr2abQa9rfk="></script><title>از اکسل تا ثبت موجودی دواخانه | مسعود اعظم</title>
-<meta name="description" content="با یک مثال فرضی، موجودی دواخانه را بر اساس دسته، تعداد، شمارهٔ بچ و تاریخ انقضا در اکسل منظم کنید.">
+<link rel="stylesheet" href="../../pharmacy/project.css?v=83"><script defer src="../guide.js?v=3" integrity="sha256-QIzb+RqKVgFeDCKGVycxkqg6xHyfcsKmmr2abQa9rfk="></script><title>ثبت موجودی دواخانه در اکسل به تفکیک بچ | مسعود اعظم</title>
+<meta name="description" content="با مثال ۳۲ بسته دوای فرضی یاد بگیرید چگونه تعداد، شمارهٔ بچ و تاریخ انقضا را در اکسل ثبت کنید و موجودی هر بچ را با شمارش روی قفسه بسنجید.">
 <link rel="canonical" href="https://masoudazam.github.io/masoudazam/stock-guide/fa/">
 <link rel="alternate" hreflang="en" href="https://masoudazam.github.io/masoudazam/stock-guide/">
 <link rel="alternate" hreflang="fa-AF" href="https://masoudazam.github.io/masoudazam/stock-guide/fa/">
@@ -14,39 +14,39 @@
 <meta name="author" content="Masoud Azam">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Masoud Azam">
-<meta property="og:title" content="از اکسل تا ثبت موجودی دواخانه | مسعود اعظم">
-<meta property="og:description" content="با یک مثال فرضی، موجودی دواخانه را بر اساس دسته، تعداد، شمارهٔ بچ و تاریخ انقضا در اکسل منظم کنید.">
+<meta property="og:title" content="ثبت موجودی دواخانه در اکسل به تفکیک بچ | مسعود اعظم">
+<meta property="og:description" content="با مثال ۳۲ بسته دوای فرضی یاد بگیرید چگونه تعداد، شمارهٔ بچ و تاریخ انقضا را در اکسل ثبت کنید و موجودی هر بچ را با شمارش روی قفسه بسنجید.">
 <meta property="og:url" content="https://masoudazam.github.io/masoudazam/stock-guide/fa/">
 <meta property="og:image" content="https://masoudazam.github.io/masoudazam/pharmacy/fa-light-overview.webp">
 <meta property="og:image:alt" content="نمای موجودی آزمایشی فارمسی پرو">
 <meta property="og:image:width" content="1360">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="از اکسل تا ثبت موجودی دواخانه | مسعود اعظم">
-<meta name="twitter:description" content="با یک مثال فرضی، موجودی دواخانه را بر اساس دسته، تعداد، شمارهٔ بچ و تاریخ انقضا در اکسل منظم کنید.">
+<meta name="twitter:title" content="ثبت موجودی دواخانه در اکسل به تفکیک بچ | مسعود اعظم">
+<meta name="twitter:description" content="با مثال ۳۲ بسته دوای فرضی یاد بگیرید چگونه تعداد، شمارهٔ بچ و تاریخ انقضا را در اکسل ثبت کنید و موجودی هر بچ را با شمارش روی قفسه بسنجید.">
 <meta name="twitter:image" content="https://masoudazam.github.io/masoudazam/pharmacy/fa-light-overview.webp">
 <meta name="twitter:image:alt" content="نمای موجودی آزمایشی فارمسی پرو">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://masoudazam.github.io/masoudazam/#person","name":"Masoud Azam","alternateName":"مسعود اعظم","url":"https://masoudazam.github.io/masoudazam/","sameAs":["https://github.com/masoudazam"],"knowsAbout":["C#","SQL Server","Web development","Desktop application development"]},{"@type":"WebSite","@id":"https://masoudazam.github.io/masoudazam/#website","url":"https://masoudazam.github.io/masoudazam/","name":"Masoud Azam","author":{"@id":"https://masoudazam.github.io/masoudazam/#person"},"inLanguage":["en","fa-AF"]},{"@type":"WebPage","@id":"https://masoudazam.github.io/masoudazam/stock-guide/fa/#page","url":"https://masoudazam.github.io/masoudazam/stock-guide/fa/","name":"از اکسل تا ثبت موجودی دواخانه | مسعود اعظم","description":"با یک مثال فرضی، موجودی دواخانه را بر اساس دسته، تعداد، شمارهٔ بچ و تاریخ انقضا در اکسل منظم کنید.","isPartOf":{"@id":"https://masoudazam.github.io/masoudazam/#website"},"inLanguage":"fa-AF","author":{"@id":"https://masoudazam.github.io/masoudazam/#person"},"image":"https://masoudazam.github.io/masoudazam/pharmacy/fa-light-overview.webp","mainEntity":{"@id":"https://masoudazam.github.io/masoudazam/stock-guide/fa/#work"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Masoud Azam","item":"https://masoudazam.github.io/masoudazam/"},{"@type":"ListItem","position":2,"name":"از اکسل تا ثبت موجودی دواخانه","item":"https://masoudazam.github.io/masoudazam/stock-guide/fa/"}]}},{"@type":"Article","@id":"https://masoudazam.github.io/masoudazam/stock-guide/fa/#work","name":"از اکسل تا ثبت موجودی دواخانه","author":{"@id":"https://masoudazam.github.io/masoudazam/#person"},"description":"با یک مثال فرضی، موجودی دواخانه را بر اساس دسته، تعداد، شمارهٔ بچ و تاریخ انقضا در اکسل منظم کنید.","url":"https://masoudazam.github.io/masoudazam/stock-guide/fa/","image":"https://masoudazam.github.io/masoudazam/pharmacy/fa-light-overview.webp","inLanguage":"fa-AF","headline":"از اکسل تا ثبت موجودی دواخانه"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://masoudazam.github.io/masoudazam/#person","name":"Masoud Azam","alternateName":"مسعود اعظم","url":"https://masoudazam.github.io/masoudazam/","sameAs":["https://github.com/masoudazam"],"knowsAbout":["C#","SQL Server","Web development","Desktop application development"]},{"@type":"WebSite","@id":"https://masoudazam.github.io/masoudazam/#website","url":"https://masoudazam.github.io/masoudazam/","name":"Masoud Azam","author":{"@id":"https://masoudazam.github.io/masoudazam/#person"},"inLanguage":["en","fa-AF"]},{"@type":"WebPage","@id":"https://masoudazam.github.io/masoudazam/stock-guide/fa/#page","url":"https://masoudazam.github.io/masoudazam/stock-guide/fa/","name":"ثبت موجودی دواخانه در اکسل به تفکیک بچ | مسعود اعظم","description":"با مثال ۳۲ بسته دوای فرضی یاد بگیرید چگونه تعداد، شمارهٔ بچ و تاریخ انقضا را در اکسل ثبت کنید و موجودی هر بچ را با شمارش روی قفسه بسنجید.","isPartOf":{"@id":"https://masoudazam.github.io/masoudazam/#website"},"inLanguage":"fa-AF","author":{"@id":"https://masoudazam.github.io/masoudazam/#person"},"image":"https://masoudazam.github.io/masoudazam/pharmacy/fa-light-overview.webp","mainEntity":{"@id":"https://masoudazam.github.io/masoudazam/stock-guide/fa/#work"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Masoud Azam","item":"https://masoudazam.github.io/masoudazam/"},{"@type":"ListItem","position":2,"name":"از اکسل تا ثبت موجودی دواخانه","item":"https://masoudazam.github.io/masoudazam/stock-guide/fa/"}]}},{"@type":"Article","@id":"https://masoudazam.github.io/masoudazam/stock-guide/fa/#work","name":"ثبت موجودی دواخانه در اکسل به تفکیک بچ | مسعود اعظم","author":{"@id":"https://masoudazam.github.io/masoudazam/#person"},"description":"با مثال ۳۲ بسته دوای فرضی یاد بگیرید چگونه تعداد، شمارهٔ بچ و تاریخ انقضا را در اکسل ثبت کنید و موجودی هر بچ را با شمارش روی قفسه بسنجید.","url":"https://masoudazam.github.io/masoudazam/stock-guide/fa/","image":"https://masoudazam.github.io/masoudazam/pharmacy/fa-light-overview.webp","inLanguage":"fa-AF","headline":"چگونه موجودی دواخانه را در اکسل به تفکیک بچ ثبت کنیم؟"}]}</script>
 </head>
 <body>
 <header><nav><a class="home" href="../../fa/#projects"><strong dir="ltr">MA<span>.</span></strong><span>همهٔ پروژه‌ها</span></a>
 <div dir="ltr" class="langs"><a lang="en" href="../">ENG</a><a lang="fa-AF" href="./" aria-current="page">PRS</a></div></nav></header>
 <main><section class="guide">
 <small>راهنمای عملی • داده‌های ساختگی</small>
-<h1>چطور موجودی دواخانه را از اکسل به یک سیستم منظم منتقل کنیم؟</h1>
-<p>فرض کنید ۳۲ بسته از «دوای نمونه الف» دارید. اگر همه را در یک ردیف بنویسید، نمی‌دانید کدام بسته‌ها زودتر منقضی می‌شوند.</p>
+<h1>چگونه موجودی دواخانه را در اکسل به تفکیک بچ ثبت کنیم؟</h1>
+<p>فرض کنید از یک دوا ۳۲ بسته دارید. اگر فقط تعداد کل را بنویسید، از کجا می‌دانید کدام بسته‌ها زودتر منقضی می‌شوند؟</p>
 <h2>۱. از یک کاپی شروع کنید</h2>
 <p>فایل اصلی را محفوظ نگه دارید. در کاپی، نام و مشخصات هر قلم را یکسان بنویسید، دسته‌بندی را مشخص کنید و یک واحد شمارش انتخاب کنید. بسته و عدد را با هم جمع نکنید.</p>
 <h2>۲. برای هر بچ یک ردیف بسازید</h2>
-<p>شمارهٔ بچ را به شکل متن ثبت کنید تا صفرهای اول حذف نشوند. تاریخ را با ترتیب سال، ماه و روز بنویسید. تاریخ نامعلوم را حدس نزنید، آن را برای بررسی علامت بزنید.</p>
+<p>پیش از وارد کردن شمارهٔ بچ، ستون آن را در اکسل روی «متن» تنظیم کنید تا صفرهای آغاز شماره‌های عددی حذف نشوند. تاریخ انقضا را به ترتیب سال، ماه و روز بنویسید. تاریخ نامعلوم را برای بررسی علامت بزنید.</p>
 <table><caption>دوای نمونه الف • اعداد ساختگی</caption>
 <thead><tr><th>دسته</th><th>تعداد بسته</th><th>شمارهٔ بچ</th><th>انقضا</th></tr></thead>
 <tbody>
 <tr><td>قرص</td><td>12</td><td><bdi>001-A</bdi></td><td><bdi dir="ltr">2027-03-15</bdi></td></tr>
 <tr><td>قرص</td><td>20</td><td><bdi>002-B</bdi></td><td><bdi dir="ltr">2027-09-30</bdi></td></tr>
 </tbody></table>
-<h2>۳. قبل از انتقال، جمع را بررسی کنید</h2>
+<h2>۳. موجودی ثبت‌شده را با شمارش روی قفسه مقایسه کنید</h2>
 <p>۱۲ و ۲۰ بسته در مجموع ۳۲ بسته می‌شود. ابتدا همین دو ردیف را دستی در یک دفتر آزمایشی وارد کنید. تعداد هر بچ را با شمارش قفسه و مجموع را با فایل اصلی مقایسه کنید. اگر اختلافی بود، ردیف تکراری یا واحد اشتباه را بررسی کنید.</p>
-<p>این تمرین برای مرتب‌کردن داده‌هاست. انتقال خودکار از اکسل را فرض نمی‌کند. Pharmacy PRO هنوز در حال توسعه است.</p>
-<a class="guide-link" href="../../pharmacy/fa/">بازگشت به نمونهٔ Pharmacy PRO</a>
+<p>این بررسی را دستی انجام می‌دهید. در این مثال فایل اکسل به Pharmacy PRO انتقال نمی‌یابد. برنامه هنوز در حال توسعه است.</p>
+<a class="guide-link" href="../../pharmacy/fa/">دیدن نمونهٔ آزمایشی Pharmacy PRO</a>
 </section></main></body></html>

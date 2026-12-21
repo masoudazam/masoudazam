@@ -45,7 +45,7 @@ function show(index) {
   const mode = fa ? (appearance === 'dark'?'تاریک':'روشن') : appearance;
   for (const img of [q('.preview img'),q('dialog img')]) {
     if (img.getAttribute('src') !== prefix+photo(name)) img.src = prefix+photo(name);
-    img.alt = [title, shotLang === 'fa' ? (fa?'فارسی':'Persian') : (fa?'انگلیسی':'English'), mode].join(' · ');
+    img.alt = [projectName, title, shotLang === 'fa' ? (fa?'فارسی':'Persian') : (fa?'انگلیسی':'English'), mode].join(' · ');
   }
   q('.position').textContent = q('.caption b').textContent = (current+1)+' / '+slides.length;
   q('#slide-title').textContent = q('.caption h2').textContent = title;
