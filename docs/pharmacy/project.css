@@ -13,8 +13,8 @@ strong{font:bold 32px Georgia;letter-spacing:-2px}
 strong span,i,small,.caption b,.numbers button{color:#983b20}
 .home{font-size:14px}
 .langs{border:1px solid #29231840;border-radius:40px;padding:3px;gap:0}
-.langs button{border-radius:30px;font-size:13px;padding:7px 14px}
-.langs [aria-pressed=true],.cta{background:#802f18;color:white}
+.langs :is(button,a){border-radius:30px;font-size:13px;padding:7px 14px}
+.langs :is([aria-pressed=true],[aria-current=page]),.cta{background:#802f18;color:white}
 .hero{display:grid;grid-template-columns:36fr 58fr;gap:6%;align-items:center;padding:clamp(42px,5vw,84px) 0}
 small,.caption b{font-size:13px;font-weight:800}
 :lang(en) small{text-transform:uppercase;letter-spacing:.14em}
@@ -171,7 +171,7 @@ dialog .picker{display:none}
 }
 :where(.guide) table{line-height:1.65}
 @media (pointer:coarse),(max-width:700px){
-  .langs button,.switches button,.bar button,#scale,.numbers button,footer a,.home{min-height:44px}
+  .langs :is(button,a),.switches button,.bar button,#scale,.numbers button,footer a,.home{min-height:44px}
   footer a{display:inline-flex;align-items:center}
   .bar{min-height:44px}
   .numbers button{text-align:start}
@@ -193,3 +193,5 @@ dialog .picker{display:none}
 @media (prefers-reduced-motion:reduce){
   :is(.hero,.story,.build,dialog,nav,.guide,footer) *{animation:none;transition:none}
 }
+
+.langs a{display:inline-flex;align-items:center}
