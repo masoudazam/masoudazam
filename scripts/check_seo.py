@@ -1,11 +1,11 @@
-"""Offline checks for the static portfolio. Run with python3 check_seo.py."""
+"""Offline checks for the static portfolio. Run with python3 scripts/check_seo.py."""
 import json
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-ROOT = Path(__file__).resolve().parent / "docs"
+ROOT = Path(__file__).resolve().parent.parent / "docs"
 BASE = "https://masoudazam.github.io/masoudazam/"
 
 
