@@ -15,7 +15,7 @@ I build websites, desktop software, and business management systems for practica
 
 C# · .NET · ASP.NET Core · SQL Server · SQLite · HTML · CSS · JavaScript
 
-[Portfolio](https://masoudazam.github.io/masoudazam/) · [Azam Technologies links](https://masoudazam.github.io/azam-link/) · [GitHub](https://github.com/masoudazam)
+[Portfolio](https://masoudazam.github.io/masoudazam/) · [Azam Technologies links](https://github.com/masoudazam/azam-link) · [GitHub](https://github.com/masoudazam)
 
 ---
 
